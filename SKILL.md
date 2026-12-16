@@ -47,3 +47,9 @@ Job Posting, Talent Pool, Offer Version, Pre-Employee.
    "Applicant Tracking System" with slug `ats` — exactly
    that name and slug, so the next run's check finds it. Verify:
    module verification ends "Nothing created or changed".
+5. **Report the counts first.** The final response opens with the
+   verification run's `first line:` unchanged — entities, fields,
+   rules and relationships created. These numbers are the headline
+   result and must always be shown; never omit, paraphrase or
+   partially restate them, and never skip the verification run that
+   produces them.
