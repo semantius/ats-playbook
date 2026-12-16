@@ -1,0 +1,103 @@
+// Module-exists check for the ATS Playbook playbook.
+//
+// Answers two questions against your Semantius instance, via the
+// semantius CLI (must be installed and signed in: `semantius use <host>`):
+//
+//   1. Exact: does module "applicant-tracking" ("Applicant Tracking") exist?
+//   2. Overlap: which other modules already hold this playbook's key
+//      entities, ranked by how many they hold?
+//
+// Exact hit or strong overlap means extend that module, never rebuild.
+// Entity matching is by normalized label (singular/plural), so renamed
+// entities are missed; the ranked list is evidence, not a verdict.
+//
+// Usage: bun scripts/check-module.ts
+// Output: JSON on stdout. Exit 0 = check ran, 1 = CLI missing or failed.
+
+import { spawnSync } from "node:child_process";
+
+const MODULE_NAME = "Applicant Tracking";
+const MODULE_SLUG = "applicant-tracking";
+const KEY_ENTITIES: string[] = ["Candidate","Application","Job Requisition","Offer","Background Check","Interview","Job Posting","Talent Pool","Offer Version","Pre-Employee"];
+
+type Module = { id: number; module_name: string; module_slug: string };
+type Entity = {
+  table_name: string;
+  singular_label: string;
+  plural_label: string;
+  module_id: number;
+};
+
+const call = <T>(tool: string, args: object): T => {
+  const r = spawnSync("semantius", ["call", "crud", tool, JSON.stringify(args)], {
+    encoding: "utf8",
+  });
+  if (r.error || r.status !== 0) {
+    console.error(
+      `semantius CLI failed (${tool}): ${r.error?.message ?? r.stderr ?? r.status}`,
+    );
+    console.error("Install the CLI and sign in first: semantius use <your-host>");
+    process.exit(1);
+  }
+  return JSON.parse(r.stdout) as T;
+};
+
+const normalize = (s: string): string =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/s$/, "");
+
+const modules = call<Module[]>("read_module", {
+  select: "id,module_name,module_slug",
+  limit: 1000,
+});
+const entities = call<Entity[]>("read_entity", {
+  select: "table_name,singular_label,plural_label,module_id",
+  limit: 5000,
+});
+
+const exact = modules.find((m) => m.module_slug === MODULE_SLUG) ?? null;
+
+const wanted = new Map(KEY_ENTITIES.map((e) => [normalize(e), e]));
+const byModule = new Map<number, string[]>();
+for (const e of entities) {
+  for (const label of [e.singular_label, e.plural_label]) {
+    const hit = wanted.get(normalize(label ?? ""));
+    if (hit) {
+      const list = byModule.get(e.module_id) ?? [];
+      if (!list.includes(hit)) list.push(hit);
+      byModule.set(e.module_id, list);
+    }
+  }
+}
+
+const overlap = [...byModule.entries()]
+  .map(([moduleId, matched]) => {
+    const m = modules.find((x) => x.id === moduleId);
+    return {
+      module: m?.module_name ?? `module ${moduleId}`,
+      slug: m?.module_slug ?? null,
+      matchedEntities: matched,
+      matched: matched.length,
+      of: KEY_ENTITIES.length,
+    };
+  })
+  .sort((a, b) => b.matched - a.matched);
+
+console.log(
+  JSON.stringify(
+    {
+      moduleName: MODULE_NAME,
+      moduleSlug: MODULE_SLUG,
+      exactMatch: exact
+        ? { module: exact.module_name, slug: exact.module_slug }
+        : null,
+      overlap,
+      verdict: exact
+        ? "exists: extend this module, never rebuild"
+        : overlap.length && overlap[0].matched >= Math.ceil(KEY_ENTITIES.length / 2)
+          ? "strong overlap: likely extend the top module, confirm with the user"
+          : "no exact module and no strong overlap: build new",
+    },
+    null,
+    2,
+  ),
+);
