@@ -43,11 +43,13 @@ Build my Applicant Tracking System (ATS) module with Semantius.
 Add your details to customize the system, for example:
 
 ```
-Build my Applicant Tracking System (ATS) module with Semantius, for multiple office locations with location-specific hiring pipelines.
+Build my Applicant Tracking System (ATS) module with Semantius, for multiple
+office locations with location-specific hiring pipelines.
 ```
 
 ```
-Build my Applicant Tracking System (ATS) module with Semantius, with approval workflows before offers go out.
+Build my Applicant Tracking System (ATS) module with Semantius, with
+approval workflows before offers go out.
 ```
 
 Your agent checks what already exists on your Semantius instance,
