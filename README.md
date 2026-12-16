@@ -3,6 +3,9 @@
 Build my Applicant Tracking System (ATS) module on the
 [Semantius](https://www.semantius.com) operational data platform.
 
+Free to build and run: Semantius has a free tier, or self-host it
+and keep your data.
+
 > "Give my agent a system to hire faster with a connected pipeline from sourcing through offer acceptance. Build my Applicant Tracking System (ATS) module with Semantius."
 
 ## Install
