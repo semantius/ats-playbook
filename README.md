@@ -15,30 +15,45 @@ created: Candidate, Application, Job Requisition, Offer, Background Check, Inter
 against your instance, and if a module like this already exists, your
 agent extends it instead of rebuilding.
 
-## How it works
+## Install
 
-Give this playbook to your always-on agent (like Meta Muse or
-Grok Bot), or install it into one of the
+Instruct your agent to install the playbook skill — give this to your
+always-on agent (like Meta Muse or Grok Bot), or to one of the
 [20+ coding agents](https://www.skills.sh/agent) that support skills
 (like Claude Code):
 
-> Install the skill from github.com/semantius/ats-playbook, then build
-> my Applicant Tracking System (ATS) module with Semantius.
+```
+Install the playbook skill from github.com/semantius/ats-playbook
+```
 
-Or with the skills CLI:
+Or install it yourself with the skills CLI:
 
 ```
 npx skills add semantius/ats-playbook
+```
+
+## Then instruct your agent
+
+After installation, instruct your agent to build the module:
+
+```
+Build my Applicant Tracking System (ATS) module with Semantius.
+```
+
+Add your details to customize the system, for example:
+
+```
+Build my Applicant Tracking System (ATS) module with Semantius, for multiple office locations with location-specific hiring pipelines.
+```
+
+```
+Build my Applicant Tracking System (ATS) module with Semantius, with approval workflows before offers go out.
 ```
 
 Your agent checks what already exists on your Semantius instance,
 proposes the model in short form for your challenge, then builds the
 approved model. You need a Semantius instance — the free tier is
 enough to start.
-
-## The prompt
-
-> "Give my agent a system to hire faster with a connected pipeline from sourcing through offer acceptance. Build my Applicant Tracking System (ATS) module with Semantius."
 
 ## License
 
