@@ -65,6 +65,11 @@ if (truncated) {
 }
 
 const exact = modules.find((m) => m.module_slug === MODULE_SLUG) ?? null;
+// Both name and slug are unique fields: a module with the deterministic
+// name under a different slug would collide on build, so it is an exact
+// hit too, not "build new".
+const exactByName =
+  exact ?? modules.find((m) => m.module_name === MODULE_NAME) ?? null;
 
 const wanted = new Map(KEY_ENTITIES.map((e) => [normalize(e), e]));
 const byModule = new Map<number, string[]>();
@@ -97,12 +102,12 @@ console.log(
     {
       moduleName: MODULE_NAME,
       moduleSlug: MODULE_SLUG,
-      exactMatch: exact
-        ? { module: exact.module_name, slug: exact.module_slug }
+      exactMatch: exactByName
+        ? { module: exactByName.module_name, slug: exactByName.module_slug }
         : null,
       overlap,
       truncated,
-      verdict: exact
+      verdict: exactByName
         ? "exists: extend this module, never rebuild"
         : overlap.length && overlap[0].matched >= Math.ceil(KEY_ENTITIES.length / 2)
           ? "strong overlap: likely extend the top module, confirm with the user"
