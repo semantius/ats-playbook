@@ -29,18 +29,21 @@ Job Posting, Talent Pool, Offer Version, Pre-Employee.
 
 ## Procedure
 
-1. **Install check.** use-semantius skill and Semantius CLI present?
-   If not, stop and give the install instruction
+1. **Install check.** use-semantius skill, Semantius CLI and Bun
+   present? If not, stop and give the install instruction
    (`npx -y skills add semantius/semantius-cli`, CLI per skill docs).
-2. **Module-exists check.** Run `bun scripts/check-module.ts`. It
-   reports whether module `applicant-tracking` ("Applicant Tracking")
-   already exists, and ranks other modules by key-entity overlap.
-   Exact hit or strong overlap: extend/refine that module — never
-   rebuild. Inspect existing entities (users, departments, people)
-   and reuse via use-semantius deduplication.
+2. **Module-exists check.** From this skill's directory, run
+   `bun scripts/check-module.ts`. It reports whether module
+   `ats` ("Applicant Tracking System") already exists, and
+   ranks other modules by key-entity overlap. Exact hit or strong
+   overlap: extend/refine that module — never rebuild. Inspect
+   existing entities (users, departments, people) and reuse via
+   use-semantius deduplication.
 3. **Short-form challenge.** Entities, relationships, states,
    cardinalities, roles/visibility, awkward cases — presented for the
    user's challenge before anything is created. Domain modeling is
    generated here, from the prompt and hints above; nothing is frozen.
-4. **Build** the approved model per use-semantius. Verify: module
-   verification ends "Nothing created or changed".
+4. **Build** the approved model per use-semantius, as module
+   "Applicant Tracking System" with slug `ats` — exactly
+   that name and slug, so the next run's check finds it. Verify:
+   module verification ends "Nothing created or changed".
