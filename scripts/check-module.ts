@@ -3,7 +3,7 @@
 // Answers two questions against your Semantius instance, via the
 // semantius CLI (must be installed and signed in: `semantius use <host>`):
 //
-//   1. Exact: does module "applicant-tracking" ("Applicant Tracking") exist?
+//   1. Exact: does module "ats" ("Applicant Tracking System") exist?
 //   2. Overlap: which other modules already hold this playbook's key
 //      entities, ranked by how many they hold?
 //
@@ -16,8 +16,8 @@
 
 import { spawnSync } from "node:child_process";
 
-const MODULE_NAME = "Applicant Tracking";
-const MODULE_SLUG = "applicant-tracking";
+const MODULE_NAME = "Applicant Tracking System";
+const MODULE_SLUG = "ats";
 const KEY_ENTITIES: string[] = ["Candidate","Application","Job Requisition","Offer","Background Check","Interview","Job Posting","Talent Pool","Offer Version","Pre-Employee"];
 
 type Module = { id: number; module_name: string; module_slug: string };
@@ -45,14 +45,24 @@ const call = <T>(tool: string, args: object): T => {
 const normalize = (s: string): string =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/s$/, "");
 
+const MODULE_LIMIT = 1000;
+const ENTITY_LIMIT = 5000;
 const modules = call<Module[]>("read_module", {
   select: "id,module_name,module_slug",
-  limit: 1000,
+  limit: MODULE_LIMIT,
 });
 const entities = call<Entity[]>("read_entity", {
   select: "table_name,singular_label,plural_label,module_id",
-  limit: 5000,
+  limit: ENTITY_LIMIT,
 });
+const truncated =
+  modules.length >= MODULE_LIMIT || entities.length >= ENTITY_LIMIT;
+if (truncated) {
+  console.error(
+    "WARNING: result hit the read limit; the check may miss modules " +
+      "or entities and a 'build new' verdict is not reliable.",
+  );
+}
 
 const exact = modules.find((m) => m.module_slug === MODULE_SLUG) ?? null;
 
@@ -91,6 +101,7 @@ console.log(
         ? { module: exact.module_name, slug: exact.module_slug }
         : null,
       overlap,
+      truncated,
       verdict: exact
         ? "exists: extend this module, never rebuild"
         : overlap.length && overlap[0].matched >= Math.ceil(KEY_ENTITIES.length / 2)
