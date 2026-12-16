@@ -17,8 +17,10 @@ agent extends it instead of rebuilding.
 
 ## How it works
 
-Give this playbook to your always-on agent (Meta Muse, Grok Bot), or
-install it into a coding agent (Claude Code):
+Give this playbook to your always-on agent (like Meta Muse or
+Grok Bot), or install it into one of the
+[20+ coding agents](https://www.skills.sh/agent) that support skills
+(like Claude Code):
 
 > Install the skill from github.com/semantius/ats-playbook, then build
 > my Applicant Tracking System (ATS) module with Semantius.
