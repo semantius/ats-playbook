@@ -1,6 +1,6 @@
 # ATS Playbook
 
-Free Applicant Tracking System (ATS) playbook skill — give it to Meta Muse, Grok Bot or Claude Code and your agent builds your applicant tracking system: candidate, application, job requisition, offer, and more.
+Free Applicant Tracking System (ATS) playbook skill — give it to Meta Muse, Grok Bot or Claude Code and your agent builds it for you: candidate, application, job requisition, offer, and more.
 
 Hire faster with a connected pipeline from sourcing through offer acceptance. Your agent builds it as a module on
 [Semantius](https://www.semantius.com), the agent-first operational
