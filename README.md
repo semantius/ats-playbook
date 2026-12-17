@@ -10,10 +10,10 @@ records, rules and permissions are yours.
 
 ## What you get
 
-A working Applicant Tracking System module, modeled with you before anything is
-created: Candidate, Application, Job Requisition, Offer, Background Check, Interview, Job Posting, Talent Pool, Offer Version, Pre-Employee. Names and states are refined
-against your instance, and if a module like this already exists, your
-agent extends it instead of rebuilding.
+A working Applicant Tracking System module with these entities:
+Candidate, Application, Job Requisition, Offer, Background Check, Interview, Job Posting, Talent Pool, Offer Version, Pre-Employee. Where implementations diverge, your agent
+asks you to decide; if a module like this already exists, it extends it
+instead of rebuilding.
 
 ## Install
 
@@ -47,9 +47,9 @@ Build my Applicant Tracking System (ATS) module with Semantius, with
 approval workflows before offers go out.
 ```
 
-Your agent checks what already exists on your Semantius instance,
-proposes the model in short form for your challenge, then builds the
-approved model. You need a Semantius instance — the free tier is
+Your agent checks what already exists on your Semantius instance, asks
+the decisions where implementations diverge, shows the entity list, then
+builds it. You need a Semantius instance — the free tier is
 enough to start.
 
 ## License
