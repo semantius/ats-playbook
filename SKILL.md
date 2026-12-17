@@ -29,15 +29,16 @@ Job Posting, Talent Pool, Offer Version, Pre-Employee.
 
 ## Procedure
 
-1. **Install check.** From this skill's directory, run
-   `bun scripts/check-install.ts`. It verifies use-semantius and
-   this playbook were installed via `npx skills add` (so updates
-   are tracked), plus Semantius CLI and Bun presence. Follow its
-   verdicts: "stop" = give the install instruction and stop;
-   "warn" = proceed, but tell the user the command. Then check
-   latest versions: `npx skills update` for skills and CLI
-   currency per use-semantius docs — outdated means warn with the
-   update command, never stop; no network, skip silently.
+1. **Install check.** Update both skills first, so this run uses
+   the latest versions: `npx skills update use-semantius ats-playbook -y`
+   (named skills only, never a bare update of everything). If the
+   update changed this playbook, re-read this skill before
+   continuing. Then, from this skill's directory, run
+   `bun scripts/check-install.ts` and follow its verdicts:
+   "stop" = give the install instruction and stop; "warn" =
+   proceed, but tell the user the command. CLI currency per
+   use-semantius docs; outdated means warn, never stop; no
+   network, skip silently.
 2. **Module-exists check.** From this skill's directory, run
    `bun scripts/check-module.ts`. It reports whether module
    `ats` ("Applicant Tracking System") already exists, and
