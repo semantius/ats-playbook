@@ -27,19 +27,29 @@ instance; expect them to differ:
 Candidate, Application, Job Requisition, Offer, Background Check, Interview,
 Job Posting, Talent Pool, Offer Version, Pre-Employee.
 
+Requirements, checked first in step 1 — nothing is built before
+they are met, and anything missing is offered together, not one
+surprise at a time: a Semantius instance, the use-semantius skill,
+the Semantius CLI, and Bun. npx skills is optional: it keeps both
+skills updated and counted. Tell the user this list up front.
+
 ## Procedure
 
-1. **Install check.** Tell the user "Checking environment and
-   updating skills…" — can take ten seconds or so. Then, from this
-   skill's directory, run `bun scripts/check-install.ts`. It updates use-semantius and
-   this playbook via `npx skills` when available (so this run
-   uses the latest versions), then verifies install provenance,
-   Semantius CLI and Bun. Follow its verdicts: "stop" = give the
-   install instruction and stop; "warn" = proceed, but tell the
-   user the command. Re-read both skills after running it, since
-   the update may have changed either. CLI currency per use-semantius
-   docs; outdated means warn, never stop; no network, skip
-   silently.
+1. **Install check.** Tell the user the requirements above, then
+   "Checking environment and updating skills…" — can take ten
+   seconds or so. Bun runs the check script, so if Bun itself is
+   missing, offer to install it first (https://bun.sh); the script
+   cannot report its own missing runtime. Then, from this skill's
+   directory, run `bun scripts/check-install.ts`. It updates
+   use-semantius and this playbook via `npx skills` when
+   available (so this run uses the latest versions), then verifies
+   install provenance, Semantius CLI and Bun. Follow its verdicts
+   together, not one at a time: "stop" = offer to install the
+   missing piece, install on yes, rerun the check; only stop if
+   the user declines. "warn" = proceed, but tell the user the
+   command. Re-read both skills after running it, since the update
+   may have changed either. CLI currency per use-semantius docs;
+   outdated means warn, never stop; no network, skip silently.
 2. **Module-exists check.** Tell the user "Checking your instance
    for an existing module…". Then, from this skill's directory, run
    `bun scripts/check-module.ts`. It reports whether module
