@@ -4,24 +4,42 @@
 // tracked and installs counted), Semantius CLI present, Bun present.
 // Output: JSON verdicts. "stop" = missing prerequisite, give the
 // install instruction and stop. "warn" = proceed, but tell the user
-// the command. Latest-version checks stay with the agent:
-// `npx skills update` mutates, this script never does.
+// the command. This script never mutates; the skill's step 1 runs
+// `npx skills update` for both skills before calling this check.
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const PLAYBOOK = "ats-playbook";
 
 type Verdict = { check: string; status: "ok" | "warn" | "stop"; detail: string; command?: string };
 const verdicts: Verdict[] = [];
 
-const run = (cmd: string, args: string[]) =>
-  spawnSync(cmd, args, { encoding: "utf8", timeout: 60_000 });
+const run = (cmd: string, args: string[], cwd?: string) =>
+  spawnSync(cmd, args, { encoding: "utf8", timeout: 60_000, cwd });
 
-// Skill provenance via npx skills list. Scope is cwd-dependent:
-// project list reads ./skills-lock.json, -g reads the global one.
-// Check both and merge; a skill counts if either scope tracks it.
-const list = run("npx", ["-y", "skills", "list"]);
-const listGlobal = run("npx", ["-y", "skills", "list", "-g"]);
-if ((list.error || list.status !== 0) && (listGlobal.error || listGlobal.status !== 0)) {
+// `npx skills list` reads ./skills-lock.json only, no upward search,
+// and step 1 runs from the skill directory. Walk up from the skill
+// directory and from cwd to find lock files, list in each.
+const lockDirs = new Set<string>();
+for (const start of [dirname(fileURLToPath(import.meta.url)), process.cwd()]) {
+  let dir = resolve(start);
+  for (;;) {
+    if (existsSync(join(dir, "skills-lock.json"))) lockDirs.add(dir);
+    const parent = dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+}
+
+// Skill provenance via npx skills list: every lock directory found
+// above, plus global scope. A skill counts if any scope tracks it.
+const lists = [
+  ...[...lockDirs].map((dir) => run("npx", ["-y", "skills", "list"], dir)),
+  run("npx", ["-y", "skills", "list", "-g"]),
+];
+if (lists.every((l) => l.error || l.status !== 0)) {
   verdicts.push({
     check: "skills-cli",
     status: "warn",
@@ -29,23 +47,26 @@ if ((list.error || list.status !== 0) && (listGlobal.error || listGlobal.status 
     command: `npx skills add semantius/${PLAYBOOK}`,
   });
 } else {
-  const out = `${list.stdout ?? ""}\n${listGlobal.stdout ?? ""}`;
+  const out = lists.map((l) => l.stdout ?? "").join("\n");
   for (const [name, source] of [
     ["use-semantius", "semantius/semantius-cli"],
     [PLAYBOOK, `semantius/${PLAYBOOK}`],
   ] as const) {
     // List output: name line, then an indented Agents/Source line.
+    // Check every match: a tracked entry after an untracked one counts.
     const lines = out.split("\n");
-    const idx = lines.findIndex((l) => new RegExp(`^${name}\\s`).test(l));
-    const window = idx >= 0 ? lines.slice(idx, idx + 3) : [];
-    const found = window.some((l) => l.includes(`Source: ${source}`));
-    const untracked = idx >= 0 && window.some((l) => l.includes("Source: untracked"));
+    const starts = lines
+      .map((l, i) => (new RegExp(`^${name}\\s`).test(l) ? i : -1))
+      .filter((i) => i >= 0);
+    const windows = starts.map((i) => lines.slice(i, i + 3));
+    const found = windows.some((w) => w.some((l) => l.includes(`Source: ${source}`)));
+    const untracked = windows.some((w) => w.some((l) => l.includes("Source: untracked")));
     verdicts.push(
       found
         ? { check: name, status: "ok", detail: `installed via npx skills from ${source}` }
         : {
             check: name,
-            status: name === "use-semantius" && idx < 0 ? "stop" : "warn",
+            status: name === "use-semantius" && starts.length === 0 ? "stop" : "warn",
             detail: untracked
               ? `${name} present but untracked (hand-installed or global without lock); updates will go unnoticed`
               : name === "use-semantius"
