@@ -51,9 +51,11 @@ const updateRuns: { args: string[]; cwd?: string }[] = [
   })),
   { args: ["-y", "skills", "update", "use-semantius", PLAYBOOK, "-y", "-g"] },
 ];
+let npxTimedOut = false;
 for (const { args, cwd } of updateRuns) {
   const up = run("npx", args, cwd);
   if (up.error) {
+    npxTimedOut = (up.error as NodeJS.ErrnoException).code === "ETIMEDOUT";
     verdicts.push({
       check: "skills-update",
       status: "warn",
@@ -66,11 +68,15 @@ for (const { args, cwd } of updateRuns) {
 
 // Skill provenance via npx skills list: every lock directory found
 // above, plus global scope. A skill counts if any scope tracks it.
-const lists = [
-  ...[...lockDirs].map((dir) => run("npx", ["-y", "skills", "list"], dir)),
-  run("npx", ["-y", "skills", "list", "-g"]),
-];
-if (lists.every((l) => l.error || l.status !== 0)) {
+// After an npx timeout, skip the list calls: each would repeat the
+// timeout. Provenance unverified is the honest verdict offline.
+const lists = npxTimedOut
+  ? []
+  : [
+      ...[...lockDirs].map((dir) => run("npx", ["-y", "skills", "list"], dir)),
+      run("npx", ["-y", "skills", "list", "-g"]),
+    ];
+if (lists.length === 0 || lists.every((l) => l.error || l.status !== 0)) {
   verdicts.push({
     check: "skills-cli",
     status: "warn",
