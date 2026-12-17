@@ -37,6 +37,10 @@ Job Posting, Talent Pool, Offer Version, Pre-Employee.
    (`ats-playbook`). Installed by hand instead of via
    `npx skills add` means updates go unnoticed — warn and give the
    command (`npx skills add semantius/ats-playbook`), do not stop.
+   Latest versions too: check for skill updates
+   (`npx skills update`) and that the Semantius CLI is current
+   (per use-semantius docs). Outdated skill or CLI: warn with the
+   update command, do not stop; no network, skip silently.
 2. **Module-exists check.** From this skill's directory, run
    `bun scripts/check-module.ts`. It reports whether module
    `ats` ("Applicant Tracking System") already exists, and
