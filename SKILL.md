@@ -21,7 +21,7 @@ module-exists check below — if it exists, extend it; if not, build it new:
 > sourcing through offer acceptance. Build my Applicant Tracking System (ATS)
 > module with Semantius."
 
-Entity hints from the catalog — proposals, not schema. Names, states and
+Entity hints — proposals, not schema. Names, states and
 cardinalities are refined with the user and deduplicated against your
 instance; expect them to differ:
 Candidate, Application, Job Requisition, Offer, Background Check, Interview,
