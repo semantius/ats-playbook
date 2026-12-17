@@ -4,8 +4,10 @@
 // tracked and installs counted), Semantius CLI present, Bun present.
 // Output: JSON verdicts. "stop" = missing prerequisite, give the
 // install instruction and stop. "warn" = proceed, but tell the user
-// the command. This script never mutates; the skill's step 1 runs
-// `npx skills update` for both skills before calling this check.
+// the command. Before checking, the script updates both skills via
+// `npx skills update` (named skills, both scopes) so the run uses
+// the latest versions; missing npx or skill returns a hint verdict
+// and the agent decides. The install prompt stays generic.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -15,6 +17,7 @@ const PLAYBOOK = "ats-playbook";
 
 type Verdict = { check: string; status: "ok" | "warn" | "stop"; detail: string; command?: string };
 const verdicts: Verdict[] = [];
+const updated: string[] = [];
 
 const run = (cmd: string, args: string[], cwd?: string) =>
   spawnSync(cmd, args, { encoding: "utf8", timeout: 60_000, cwd });
@@ -30,6 +33,36 @@ for (const start of [dirname(fileURLToPath(import.meta.url)), process.cwd()]) {
     const parent = dirname(dir);
     if (parent === dir) break;
     dir = parent;
+  }
+}
+
+// Update both skills first (named only, both scopes; no-match is a
+// harmless no-op). Changed detection: update output mentions the
+// skill name with updated/upgraded wording; when unsure, report
+// changed so the agent re-reads — re-reading is cheap.
+for (const scope of [[], ["-g"]] as const) {
+  for (const dir of lockDirs.size ? [...lockDirs] : [undefined]) {
+    const up = run(
+      "npx",
+      ["-y", "skills", "update", "use-semantius", PLAYBOOK, "-y", ...scope],
+      dir,
+    );
+    if (up.error) {
+      verdicts.push({
+        check: "skills-update",
+        status: "warn",
+        detail: "npx not available; skills not updated, provenance may be untracked",
+        command: `npx skills add semantius/${PLAYBOOK}`,
+      });
+      break;
+    }
+    const out = `${up.stdout ?? ""}\n${up.stderr ?? ""}`;
+    for (const name of ["use-semantius", PLAYBOOK]) {
+      if (new RegExp(`${name}.*(updated|upgraded|new version)`, "i").test(out) &&
+          !updated.includes(name)) {
+        updated.push(name);
+      }
+    }
   }
 }
 
@@ -104,4 +137,4 @@ const overall = verdicts.some((v) => v.status === "stop")
   : verdicts.some((v) => v.status === "warn")
     ? "warn"
     : "ok";
-console.log(JSON.stringify({ playbook: PLAYBOOK, overall, verdicts }, null, 2));
+console.log(JSON.stringify({ playbook: PLAYBOOK, overall, updated, verdicts }, null, 2));
