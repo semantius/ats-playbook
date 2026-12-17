@@ -1,13 +1,13 @@
-// Deterministic install check for this playbook.
-// Verifies: use-semantius and this playbook were installed via
-// `npx skills add` (provenance via `npx skills list`, so updates are
-// tracked and installs counted), Semantius CLI present, Bun present.
+// Deterministic install check for this playbook, KISS and reliable
+// first. Updates use-semantius and this playbook via `npx skills`
+// when available (named skills, project lock dirs plus global once;
+// usage counted, latest versions), then verifies install provenance,
+// Semantius CLI and Bun. Missing npx or skill returns a hint verdict
+// and the agent decides; the install prompt stays generic.
 // Output: JSON verdicts. "stop" = missing prerequisite, give the
 // install instruction and stop. "warn" = proceed, but tell the user
-// the command. Before checking, the script updates both skills via
-// `npx skills update` (named skills, both scopes) so the run uses
-// the latest versions; missing npx or skill returns a hint verdict
-// and the agent decides. The install prompt stays generic.
+// the command. The agent re-reads both skills after running this,
+// unconditionally — no changed-detection parsing.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -17,14 +17,19 @@ const PLAYBOOK = "ats-playbook";
 
 type Verdict = { check: string; status: "ok" | "warn" | "stop"; detail: string; command?: string };
 const verdicts: Verdict[] = [];
-const updated: string[] = [];
 
+// Short timeout: offline must skip fast, not stall the build.
 const run = (cmd: string, args: string[], cwd?: string) =>
-  spawnSync(cmd, args, { encoding: "utf8", timeout: 60_000, cwd });
+  spawnSync(cmd, args, { encoding: "utf8", timeout: 15_000, cwd });
+
+const failDetail = (error: Error) =>
+  (error as NodeJS.ErrnoException).code === "ETIMEDOUT"
+    ? "timed out (network?); skipped"
+    : "npx not available; skipped";
 
 // `npx skills list` reads ./skills-lock.json only, no upward search,
 // and step 1 runs from the skill directory. Walk up from the skill
-// directory and from cwd to find lock files, list in each.
+// directory and from cwd to find lock files.
 const lockDirs = new Set<string>();
 for (const start of [dirname(fileURLToPath(import.meta.url)), process.cwd()]) {
   let dir = resolve(start);
@@ -36,33 +41,26 @@ for (const start of [dirname(fileURLToPath(import.meta.url)), process.cwd()]) {
   }
 }
 
-// Update both skills first (named only, both scopes; no-match is a
-// harmless no-op). Changed detection: update output mentions the
-// skill name with updated/upgraded wording; when unsure, report
-// changed so the agent re-reads — re-reading is cheap.
-for (const scope of [[], ["-g"]] as const) {
-  for (const dir of lockDirs.size ? [...lockDirs] : [undefined]) {
-    const up = run(
-      "npx",
-      ["-y", "skills", "update", "use-semantius", PLAYBOOK, "-y", ...scope],
-      dir,
-    );
-    if (up.error) {
-      verdicts.push({
-        check: "skills-update",
-        status: "warn",
-        detail: "npx not available; skills not updated, provenance may be untracked",
-        command: `npx skills add semantius/${PLAYBOOK}`,
-      });
-      break;
-    }
-    const out = `${up.stdout ?? ""}\n${up.stderr ?? ""}`;
-    for (const name of ["use-semantius", PLAYBOOK]) {
-      if (new RegExp(`${name}.*(updated|upgraded|new version)`, "i").test(out) &&
-          !updated.includes(name)) {
-        updated.push(name);
-      }
-    }
+// Update both skills: once per project lock dir, once global.
+// No-match is a harmless no-op. First failure warns once and stops
+// further update attempts.
+const updateRuns: { args: string[]; cwd?: string }[] = [
+  ...[...lockDirs].map((dir) => ({
+    args: ["-y", "skills", "update", "use-semantius", PLAYBOOK, "-y"],
+    cwd: dir,
+  })),
+  { args: ["-y", "skills", "update", "use-semantius", PLAYBOOK, "-y", "-g"] },
+];
+for (const { args, cwd } of updateRuns) {
+  const up = run("npx", args, cwd);
+  if (up.error) {
+    verdicts.push({
+      check: "skills-update",
+      status: "warn",
+      detail: `skill update ${failDetail(up.error)}`,
+      command: `npx skills add semantius/${PLAYBOOK}`,
+    });
+    break;
   }
 }
 
@@ -137,4 +135,4 @@ const overall = verdicts.some((v) => v.status === "stop")
   : verdicts.some((v) => v.status === "warn")
     ? "warn"
     : "ok";
-console.log(JSON.stringify({ playbook: PLAYBOOK, overall, updated, verdicts }, null, 2));
+console.log(JSON.stringify({ playbook: PLAYBOOK, overall, verdicts }, null, 2));
