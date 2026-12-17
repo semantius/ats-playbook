@@ -31,12 +31,18 @@ type Entity = {
 const call = <T>(tool: string, args: object): T => {
   const r = spawnSync("semantius", ["call", "crud", tool, JSON.stringify(args)], {
     encoding: "utf8",
+    timeout: 30_000,
   });
   if (r.error || r.status !== 0) {
+    const timedOut = (r.error as NodeJS.ErrnoException | undefined)?.code === "ETIMEDOUT";
     console.error(
-      `semantius CLI failed (${tool}): ${r.error?.message ?? r.stderr ?? r.status}`,
+      timedOut
+        ? `semantius CLI timed out (${tool}) after 30s — network or instance unreachable, not an install problem. Check connectivity and retry.`
+        : `semantius CLI failed (${tool}): ${r.error?.message ?? r.stderr ?? r.status}`,
     );
-    console.error("Install the CLI and sign in first: semantius use <your-host>");
+    if (!timedOut) {
+      console.error("Install the CLI and sign in first: semantius use <your-host>");
+    }
     process.exit(1);
   }
   return JSON.parse(r.stdout) as T;
