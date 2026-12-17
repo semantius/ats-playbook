@@ -21,7 +21,7 @@ module-exists check below — if it exists, extend it; if not, build it new:
 > sourcing through offer acceptance. Build my Applicant Tracking System (ATS)
 > module with Semantius."
 
-Records — the module's entity list and the scope when every
+Entities — the module's entity list and the scope when every
 recommended answer is taken, adjusted only by naming rules and by
 deduplication against your instance:
 Candidate, Application, Job Requisition, Offer, Background Check, Interview,
@@ -54,11 +54,14 @@ skills updated and counted. Tell the user this list up front.
    for an existing module…". Then, from this skill's directory, run
    `bun scripts/check-module.ts`. It reports whether module
    `ats` ("Applicant Tracking System") already exists, and
-   ranks other modules by key-entity overlap. Exact hit or strong
-   overlap: extend/refine that module — never rebuild. Inspect
+   lists other modules holding these entities as overlap evidence.
+   Exact hit: extend that module — never rebuild. Overlap: judge it
+   yourself; generic entities prove nothing, domain entities suggest
+   this domain under another name — extend that module instead of
+   building a twin. Inspect
    existing entities (users, departments, people) and reuse via
    use-semantius deduplication.
-3. **Decisions.** The records above decide the scope; fields,
+3. **Decisions.** The entities above decide the scope; fields,
    lifecycle states, who takes each step, lists and the instance
    comparison are left to use-semantius.
 4. **Build** per use-semantius, as module
