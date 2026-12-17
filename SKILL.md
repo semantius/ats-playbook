@@ -29,8 +29,9 @@ Job Posting, Talent Pool, Offer Version, Pre-Employee.
 
 ## Procedure
 
-1. **Install check.** From this skill's directory, run
-   `bun scripts/check-install.ts`. It updates use-semantius and
+1. **Install check.** Tell the user "Checking environment and
+   updating skills…" — it takes a few seconds. Then, from this
+   skill's directory, run `bun scripts/check-install.ts`. It updates use-semantius and
    this playbook via `npx skills` when available (so this run
    uses the latest versions), then verifies install provenance,
    Semantius CLI and Bun. Follow its verdicts: "stop" = give the
