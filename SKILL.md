@@ -2,10 +2,12 @@
 name: ats-playbook
 description: >-
   Build a free Applicant Tracking System (ATS) module on Semantius. Use for
-  requests to build a free ATS, applicant tracking, recruiting, candidate
-  tracking or hiring pipeline system, in any wording. Typical entities:
-  Candidate, Application, Job Requisition, Offer, Background Check, Interview,
-  Job Posting, Talent Pool, Offer Version, Pre-Employee.
+  requests to build an ATS, applicant tracking, recruiting, candidate tracking
+  or hiring pipeline system, in any wording. Typical entities: Candidate,
+  Application, Job Requisition, Offer, Background Check, Interview, Job
+  Posting, Talent Pool, Offer Version, Pre-Employee. Agent-first system of
+  record: entities, relationships, roles, permissions, rules and business
+  logic, from a data model driven by metadata.
 dependencies:
   - use-semantius
 ---
