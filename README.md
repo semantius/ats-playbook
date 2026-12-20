@@ -1,8 +1,11 @@
 # ATS Playbook
 
-Free Applicant Tracking System (ATS) playbook skill: give it to Meta Muse, Grok Bot or Claude Code and your agent builds it for you: Candidate, Application, Job Requisition, Offer, and more.
+Free Applicant Tracking System (ATS) playbook skill: give it to Meta Muse,
+Grok Bot or Claude Code and your agent builds it for you: Application,
+Application Question, Assessment Result, Background Check Result, and more.
 
-Hire faster with a connected pipeline from sourcing through offer acceptance. Your agent builds it as a module on
+Hire faster with a connected pipeline from sourcing through offer
+acceptance. Your agent builds it as a module on
 [Semantius](https://www.semantius.com), the agent-first operational
 data platform (free tier, or self-host it and keep your data). No
 per-seat ATS license, no vendor lock-in: the
@@ -10,10 +13,21 @@ records, rules and permissions are yours.
 
 ## What you get
 
-A working Applicant Tracking System module with these entities:
-Candidate, Application, Job Requisition, Offer, Background Check, Interview, Job Posting, Talent Pool, Offer Version, Pre-Employee. Where implementations diverge, your agent
-asks you to decide; if a module like this already exists, it extends it
-instead of rebuilding.
+A working Applicant Tracking System module. The common setup includes
+Applicant tracking, Talent pools, Employee referrals, Requisitions,
+Compliance surveys, Offers.
+
+Common setup entities: Application, Application Question, Assessment Result,
+Background Check Result, Candidate, Department, Evaluation, Hiring Stage,
+Interview, Job, Job Posting, Location, Pool Membership, Talent Pool,
+Referral, Job Requisition, Opening, Demographic Survey Response, Offer,
+Offer Template.
+
+Also available in the questionnaire: Agency management.
+
+We recommend a short questionnaire first, so the setup fits your
+company. Or your agent can implement the common answers. If a module
+like this already exists, it extends it instead of rebuilding.
 
 ## Install
 
@@ -47,9 +61,10 @@ Build my Applicant Tracking System (ATS) module with Semantius, with
 approval workflows before offers go out.
 ```
 
-Your agent checks what already exists on your Semantius instance, asks
-the decisions where implementations diverge, shows the entity list, then
-builds it. You need a Semantius instance; the free tier is
+Your agent checks what already exists on your Semantius instance. We
+recommend a short questionnaire first, so the setup fits your company.
+Or your agent can implement the common answers. Then it shows the
+entity list and builds it. You need a Semantius instance; the free tier is
 enough to start.
 
 ## License
