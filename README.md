@@ -21,7 +21,7 @@ Common setup entities: Application, Application Question, Assessment Result,
 Background Check Result, Candidate, Department, Evaluation, Hiring Stage,
 Interview, Job, Job Posting, Location, Pool Membership, Talent Pool,
 Referral, Job Requisition, Opening, Demographic Survey Response, Offer,
-Offer Template.
+Offer Template, Hiring Pipeline Template.
 
 Also available in the questionnaire: Agency management.
 
