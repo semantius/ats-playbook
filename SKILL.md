@@ -5,11 +5,12 @@ description: >-
   requests to build an ATS, applicant tracking, recruiting, candidate tracking
   or hiring pipeline system, in any wording. Typical entities: Application,
   Application Question, Assessment Result, Background Check Result, Candidate,
-  Department, Evaluation, Hiring Stage, Interview, Job, Job Posting, Location,
-  Pool Membership, Talent Pool, Referral, Job Requisition, Opening,
-  Demographic Survey Response, Offer, Offer Template, Hiring Pipeline
-  Template. Agent-first system of record: entities, relationships, roles,
-  permissions, rules and business logic, from a data model driven by metadata.
+  Department, Evaluation, Hiring Stage, Interview, Job, Location, Scorecard
+  Criterion, Pool Membership, Talent Pool, Referral, Job Requisition, Opening,
+  Demographic Survey Response, Offer, Offer Template, Job Board, Job Posting,
+  Hiring Pipeline Template, Scorecard Template. Agent-first system of record:
+  entities, relationships, roles, permissions, rules and business logic, from
+  a data model driven by metadata.
 ---
 
 # ATS Playbook
@@ -35,10 +36,12 @@ chosen.
 
 - Applicant tracking. Entities: Application, Application Question,
   Assessment Result, Background Check Result, Candidate, Department,
-  Evaluation, Hiring Stage, Interview, Job, Job Posting, Location. Conditional
-  entities: Hiring Pipeline Template (only when modeling question 1 answer a
-  is chosen), Application Question Template (only when modeling question 2
-  answer b is chosen). Lists: Rejection Reason, Source. Platform labels: Tag.
+  Evaluation, Hiring Stage, Interview, Job, Location, Scorecard Criterion.
+  Conditional entities: Hiring Pipeline Template (only when modeling question
+  1 answer a is chosen), Application Question Template (only when modeling
+  question 2 answer b is chosen), Scorecard Template (only when modeling
+  question 3 answer a is chosen). Lists: Rejection Reason, Source. Platform
+  labels: Tag.
 
 **Common:**
 
@@ -47,6 +50,7 @@ chosen.
 - Requisitions. Entities: Job Requisition, Opening.
 - Compliance surveys. Entities: Demographic Survey Response.
 - Offers. Entities: Offer, Offer Template.
+- Job posting and distribution. Entities: Job Board, Job Posting.
 
 **Also available:**
 
@@ -129,11 +133,11 @@ up front.
 
    If the user chooses the common answers, or gives no preference, include
    the core feature and the common features (Talent pools, Employee
-   referrals, Requisitions, Compliance surveys, Offers), apply any feature
-   choices already named in the request, and use the default modeling
-   answers for included features. Also available features (Agency
-   management) are included only when the request or questionnaire chooses
-   them.
+   referrals, Requisitions, Compliance surveys, Offers, Job posting and
+   distribution), apply any feature choices already named in the request,
+   and use the default modeling answers for included features. Also
+   available features (Agency management) are included only when the request
+   or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask one bundled optional-features
    question listing the common features and the also available features. The
@@ -174,6 +178,20 @@ up front.
      Application Question Template. Application Question belongs to an
      Application Question Template, and a job picks or copies the questions
    - **c.** Once for all jobs → one Application Question set is shared by
+     every Job
+
+   **Modeling question 3: Where are scorecard criteria defined?**
+
+   Facts: The similar products listed above most often define scorecard
+   criteria in templates that a job picks or copies. Some define criteria
+   separately for each job, and some use one set for all jobs.
+
+   - **a.** In a template, picked or copied for a job (common answer,
+     default) → adds Scorecard Template. Scorecard Criterion belongs to a
+     Scorecard Template, and a job picks or copies the template criteria
+   - **b.** Separately for each job → Scorecard Criterion belongs directly
+     to each Job
+   - **c.** Once for all jobs → one Scorecard Criterion set is shared by
      every Job
 
    After the questionnaire or common answers, do not ask a second scope
