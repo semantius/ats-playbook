@@ -4,13 +4,13 @@ description: >-
   Build a free Applicant Tracking System (ATS) module on Semantius. Use for
   requests to build an ATS, applicant tracking, recruiting, candidate tracking
   or hiring pipeline system, in any wording. Typical entities: Application,
-  Application Question, Assessment Result, Background Check Result, Candidate,
-  Department, Evaluation, Hiring Stage, Interview, Job, Location, Scorecard
-  Criterion, Pool Membership, Talent Pool, Referral, Job Requisition, Opening,
-  Demographic Survey Response, Offer, Offer Template, Job Board, Job Posting,
-  Hiring Pipeline Template, Scorecard Template. Agent-first system of record:
-  entities, relationships, roles, permissions, rules and business logic, from
-  a data model driven by metadata.
+  Candidate, Department, Hiring Stage, Hiring Team Member, Job, Location,
+  Offer, Offer Approval, Offer Template, Talent Pool, Talent Pool Membership,
+  Referral, Job Requisition, Requisition Approval, Job Board, Job Posting,
+  Interview, Interviewer Assignment, Scorecard, Scorecard Criterion, Scorecard
+  Template, Hiring Pipeline Template. Agent-first system of record: entities,
+  relationships, roles, permissions, rules and business logic, from a data
+  model driven by metadata.
 ---
 
 # ATS Playbook
@@ -34,29 +34,41 @@ chosen.
 
 **Core:**
 
-- Applicant tracking. Entities: Application, Application Question,
-  Assessment Result, Background Check Result, Candidate, Department,
-  Evaluation, Hiring Stage, Interview, Job, Location, Scorecard Criterion.
-  Conditional entities: Hiring Pipeline Template (only when modeling question
-  1 answer a is chosen), Application Question Template (only when modeling
-  question 2 answer b is chosen), Scorecard Template (only when modeling
-  question 3 answer a is chosen). Lists: Rejection Reason, Source. Platform
-  labels: Tag.
+- Applicant tracking. Entities: Application, Candidate, Department, Hiring
+  Stage, Hiring Team Member, Job, Location. Conditional entities: Hiring
+  Pipeline Template (only when modeling question 1 answer a is chosen). Lists:
+  Rejection Reason, Source. Platform labels: Tag.
 
 **Common:**
 
-- Talent pools. Entities: Pool Membership, Talent Pool.
+- Offers. Entities: Offer, Offer Approval, Offer Template.
+- Talent pools. Entities: Talent Pool, Talent Pool Membership.
 - Employee referrals. Entities: Referral.
-- Requisitions. Entities: Job Requisition, Opening.
-- Compliance surveys. Entities: Demographic Survey Response.
-- Offers. Entities: Offer, Offer Template.
+- Requisitions. Entities: Job Requisition, Requisition Approval. Conditional
+  entities: Opening (only when modeling question 2 answer b is chosen).
 - Job posting and distribution. Entities: Job Board, Job Posting.
+- Interviews and scorecards. Entities: Interview, Interviewer Assignment,
+  Scorecard, Scorecard Criterion, Scorecard Template.
 
 **Also available:**
 
-- Agency management. Entities: Agency, Agency Submission.
+- Agency management. Entities: Agency, Agency Contact. Conditional entities:
+  Agency Submission (only when modeling question 3 answer a is chosen).
 
 Similar products: Ashby, Greenhouse, Lever, SmartRecruiters, Workable.
+
+**Notes (modeling facts the build applies):**
+
+- Application links one Candidate to one Job and carries the stage, status,
+  source and dates for that pair.
+- Scorecard criteria are defined in a Scorecard Template that a job picks or
+  copies.
+- Offer wording comes from an Offer Template that is picked or copied for an
+  offer.
+- A Candidate joins a Talent Pool through a Talent Pool Membership entity.
+- Interview and Scorecard are separate entities linked to Application.
+  Scorecard Criterion is its own entity, and a Scorecard links to the
+  Candidate through Application.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -132,12 +144,12 @@ up front.
    fits your company. Or we can implement the common answers now."
 
    If the user chooses the common answers, or gives no preference, include
-   the core feature and the common features (Talent pools, Employee
-   referrals, Requisitions, Compliance surveys, Offers, Job posting and
-   distribution), apply any feature choices already named in the request,
-   and use the default modeling answers for included features. Also
-   available features (Agency management) are included only when the request
-   or questionnaire chooses them.
+   the core feature and the common features (Offers, Talent pools, Employee
+   referrals, Requisitions, Job posting and distribution, Interviews and
+   scorecards), apply any feature choices already named in the request, and
+   use the default modeling answers for included features. Also available
+   features (Agency management) are included only when the request or
+   questionnaire chooses them.
 
    If the user chooses the questionnaire, ask one bundled optional-features
    question listing the common features and the also available features. The
@@ -154,9 +166,10 @@ up front.
 
    **Modeling question 1: Where are hiring stages defined?**
 
-   Facts: The similar products listed above most often define hiring stages
-   in templates or plans that a job picks or copies. Some define stages
-   separately for each job, and some use one set for all jobs.
+   Facts: The common answer was a pipeline template in three of five, and
+   separate stages for each job in two of five. Vendor evidence named
+   templates most often, then stages defined for each job, then one set for
+   all jobs.
 
    - **a.** In a template, picked or copied for a job (common answer,
      default) → adds Hiring Pipeline Template. Hiring Stage belongs to a
@@ -165,34 +178,31 @@ up front.
      Job
    - **c.** Once for all jobs → one Hiring Stage set is shared by every Job
 
-   **Modeling question 2: Where are application or screening questions
-   defined?**
+   **Modeling question 2: Does a Job Requisition link directly to a Job, or
+   through an Opening?**
 
-   Facts: The similar products listed above define application or screening
-   questions separately for each job or in templates or a library. One
-   shared set for all jobs was not the common pattern.
+   Facts: The common answer was a direct link in four of five, and a link
+   through Opening in one of five.
 
-   - **a.** Separately for each job (common answer, default) → Application
-     Question belongs directly to each Job
-   - **b.** In a template or library, picked or copied for a job → adds
-     Application Question Template. Application Question belongs to an
-     Application Question Template, and a job picks or copies the questions
-   - **c.** Once for all jobs → one Application Question set is shared by
-     every Job
+   - **a.** Job Requisition links directly to Job (common answer, default) →
+     the requisition carries the approved headcount and status for the job
+   - **b.** Job Requisition links to Job through Opening → adds Opening.
+     Each Opening is one authorized position under the requisition, linked to
+     the Job that fills it
 
-   **Modeling question 3: Where are scorecard criteria defined?**
+   **Modeling question 3: Does an Agency link to a Candidate directly, or
+   through an Agency Submission?**
 
-   Facts: The similar products listed above most often define scorecard
-   criteria in templates that a job picks or copies. Some define criteria
-   separately for each job, and some use one set for all jobs.
+   Ask only if Agency management is included.
 
-   - **a.** In a template, picked or copied for a job (common answer,
-     default) → adds Scorecard Template. Scorecard Criterion belongs to a
-     Scorecard Template, and a job picks or copies the template criteria
-   - **b.** Separately for each job → Scorecard Criterion belongs directly
-     to each Job
-   - **c.** Once for all jobs → one Scorecard Criterion set is shared by
-     every Job
+   Facts: The common answer was a link through Agency Submission in three of
+   five, and a direct link in two of five. Vendor evidence was split evenly.
+
+   - **a.** Agency links to Candidate through Agency Submission (common
+     answer, default) → adds Agency Submission. The submission carries the
+     agency, candidate, job, date and fee status
+   - **b.** Agency links directly to Candidate → the agency is recorded as
+     the candidate source, with no Agency Submission entity
 
    After the questionnaire or common answers, do not ask a second scope
    question.
