@@ -28,19 +28,25 @@ are included in the common setup. Also available features are
 included only when the user chooses them in the questionnaire.
 Every entity, list and platform label belongs to exactly one
 feature, adjusted only by naming rules and by deduplication
-against your instance:
-Core:
+against your instance.
+
+**Core:**
+
 - Applicant tracking. Entities: Application, Application Question,
   Assessment Result, Background Check Result, Candidate, Department,
   Evaluation, Hiring Stage, Interview, Job, Job Posting, Location. Lists:
   Rejection Reason, Source. Platform labels: Tag.
-Common:
+
+**Common:**
+
 - Talent pools. Entities: Pool Membership, Talent Pool.
 - Employee referrals. Entities: Referral.
 - Requisitions. Entities: Job Requisition, Opening.
 - Compliance surveys. Entities: Demographic Survey Response.
 - Offers. Entities: Offer, Offer Template.
-Also available:
+
+**Also available:**
+
 - Agency management. Entities: Agency, Agency Submission.
 
 Similar products: Ashby, Greenhouse, Lever, SmartRecruiters, Workable.
@@ -68,6 +74,7 @@ skills updated and counted. Tell the user this list up front.
    command. Re-read both skills after running it, since the update
    may have changed either. CLI currency per use-semantius docs;
    outdated means warn, never stop; no network, skip silently.
+
 2. **Module-exists check.** Tell the user "Checking your instance
    for an existing module…". Then, from this skill's directory, run
    `bun scripts/check-module.ts`. It reports whether module
@@ -79,73 +86,83 @@ skills updated and counted. Tell the user this list up front.
    building a twin. Inspect
    existing entities (users, departments, people) and reuse via
    use-semantius deduplication.
+
 3. **Questionnaire or common answers.** The features and modeling
    questions above decide the scope; fields, lifecycle states, who
    takes each step and the instance comparison are left to
    use-semantius. Do not present entities, relationships, states,
    cardinalities or roles before this step; use-semantius shows the
    decided entity list once, before anything is created.
+
    First read the initial request against the features and modeling
    questions below. A feature or modeling choice the request already
    answers, in either direction, is taken as answered and is not asked
-   again. Then ask upfront: "We recommend a short questionnaire first, so
-   the setup fits your company. Or we can implement the common answers now."
+   again.
+
+   Then ask upfront: "We recommend a short questionnaire first, so the setup
+   fits your company. Or we can implement the common answers now."
+
    If the user chooses the common answers, or does not reply, include the
    core feature and the common features (Talent pools, Employee referrals,
    Requisitions, Compliance surveys, Offers), apply any feature choices
    already named in the request, and use the default modeling answers for
    included features. Also available features (Agency management) are
-   included only when the request or questionnaire chooses them. If the user
-   chooses the questionnaire, ask one bundled optional-features question
-   listing the common features and the also available features. The core
-   feature is always included. Ask which optional features to add or remove,
-   and take the answer in one reply. An included feature brings all its
-   entities, lists and platform labels. A feature that is not included
+   included only when the request or questionnaire chooses them.
+
+   If the user chooses the questionnaire, ask one bundled optional-features
+   question listing the common features and the also available features. The
+   core feature is always included. Ask which optional features to add or
+   remove, and take the answer in one reply. An included feature brings all
+   its entities, lists and platform labels. A feature that is not included
    brings none of them.
-   Then ask the modeling questions below one per message, in
-   list order: the question, the facts behind it, and its
-   lettered answers in the same message, then wait for the
-   answer before the next. Skip a modeling question when its
-   feature was not included. Never ask for reply codes.
-   The modeling questions:
-   1. Where are hiring stages defined?
-      Feature: Applicant tracking. Ask only if this feature is included.
-      Facts: This question appeared in 4 of 5 research runs. The common
-         answer was a template in 3 of those 4 runs. Across checked
-         product pages, template appeared 12 times, once for all jobs 4
-         times, and separately for each job 2 times.
-      a. In a template, picked or copied for a job (common answer, default)
-         -> Hiring Stage belongs to a hiring pipeline template; a job picks
-         or copies the template stages
-      b. Separately for each job -> Hiring Stage belongs directly to each
-         Job
-      c. Once for all jobs -> one Hiring Stage set is shared by every Job
-   2. Where are application or screening questions defined?
-      Feature: Applicant tracking. Ask only if this feature is included.
-      Facts: This question appeared in 3 of 5 research runs. The common
-         answer was separately for each job in 2 of those 3 runs. Across
-         checked product pages, separately for each job appeared 7
-         times, template or library 5 times, and once for all jobs 0
-         times.
-      a. Separately for each job (common answer, default) -> Application
-         Question belongs directly to each Job
-      b. In a template or library, picked or copied for a job ->
-         Application Question belongs to a template or library; a job picks
-         or copies the questions
-      c. Once for all jobs -> one Application Question set is shared by
-         every Job
-   After the questionnaire or common answers, do not ask a
-   second scope question.
+
+   Then ask the modeling questions below one per message, in list order: the
+   question, the facts behind it, and its lettered answers in the same
+   message, then wait for the answer before the next. Skip a modeling
+   question when its feature was not included. Never ask for reply codes.
+
+   **Modeling question 1: Where are hiring stages defined?**
+
+   Facts: Checked products most often define hiring stages in templates or
+   plans that a job picks or copies. Some define stages separately for each
+   job, and some use one set for all jobs.
+
+   - **a.** In a template, picked or copied for a job (common answer,
+     default) → Hiring Stage belongs to a hiring pipeline template; a job
+     picks or copies the template stages
+   - **b.** Separately for each job → Hiring Stage belongs directly to each
+     Job
+   - **c.** Once for all jobs → one Hiring Stage set is shared by every Job
+
+   **Modeling question 2: Where are application or screening questions
+   defined?**
+
+   Facts: Checked products define application or screening questions
+   separately for each job or in templates or a library. One shared set for
+   all jobs was not the common pattern.
+
+   - **a.** Separately for each job (common answer, default) → Application
+     Question belongs directly to each Job
+   - **b.** In a template or library, picked or copied for a job →
+     Application Question belongs to a template or library; a job picks or
+     copies the questions
+   - **c.** Once for all jobs → one Application Question set is shared by
+     every Job
+
+   After the questionnaire or common answers, do not ask a second scope
+   question.
+
 4. **Build** per use-semantius, as module
    "Applicant Tracking System" with slug `ats`, exactly
    that name and slug, so the next run's check finds it. The
-   entity list from the included features, adjusted by the
-   modeling answers, is the decided scope: hand it over as
+   decided entity list, adjusted by the modeling answers, is
+   the decided scope: hand it over as
    decided, and confirm it with the user as yes, or add, drop
    or rename. Never ask
    all-entities versus core-entities; that re-decides scope the
    user already settled. Verify: module verification ends
    "Nothing created or changed".
+
 5. **Report the counts first.** The final response opens with the
    verification run's `first line:` unchanged: entities, fields,
    rules and relationships created. These numbers are the headline
