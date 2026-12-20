@@ -15,13 +15,14 @@ records, rules and permissions are yours.
 
 A working Applicant Tracking System module. The common setup includes
 Applicant tracking, Talent pools, Employee referrals, Requisitions,
-Compliance surveys, Offers.
+Compliance surveys, Offers, Job posting and distribution.
 
 Common setup entities: Application, Application Question, Assessment Result,
 Background Check Result, Candidate, Department, Evaluation, Hiring Stage,
-Interview, Job, Job Posting, Location, Pool Membership, Talent Pool,
+Interview, Job, Location, Scorecard Criterion, Pool Membership, Talent Pool,
 Referral, Job Requisition, Opening, Demographic Survey Response, Offer,
-Offer Template, Hiring Pipeline Template.
+Offer Template, Job Board, Job Posting, Hiring Pipeline Template, Scorecard
+Template.
 
 Also available in the questionnaire: Agency management.
 
