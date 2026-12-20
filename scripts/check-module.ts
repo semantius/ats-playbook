@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Applicant Tracking System";
 const MODULE_SLUG = "ats";
-const KEY_ENTITIES: string[] = ["Application","Application Question","Assessment Result","Background Check Result","Candidate","Department","Evaluation","Hiring Stage","Interview","Job","Job Posting","Location","Pool Membership","Talent Pool","Referral","Job Requisition","Opening","Agency","Agency Submission","Demographic Survey Response","Offer","Offer Template","Hiring Pipeline Template","Application Question Template"];
+const KEY_ENTITIES: string[] = ["Application","Application Question","Assessment Result","Background Check Result","Candidate","Department","Evaluation","Hiring Stage","Interview","Job","Location","Scorecard Criterion","Pool Membership","Talent Pool","Referral","Job Requisition","Opening","Agency","Agency Submission","Demographic Survey Response","Offer","Offer Template","Job Board","Job Posting","Hiring Pipeline Template","Application Question Template","Scorecard Template"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {
