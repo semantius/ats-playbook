@@ -27,7 +27,7 @@ are included in the common setup. Also available features are
 included only when the user chooses them in the questionnaire.
 Every entity, list and platform label belongs to exactly one
 feature, adjusted only by naming rules and by deduplication
-against your instance. A conditional entity belongs to its
+against the user's instance. A conditional entity belongs to its
 feature and is created only when the named modeling answer is
 chosen.
 
@@ -59,39 +59,47 @@ they are met. Anything missing is offered together, not one
 surprise at a time. The requirements are a Semantius instance,
 the companion skill (named use-semantius, or semantius-cli in
 environments where skills are uploaded), the Semantius CLI, and
-Bun. npx skills is optional. It keeps both skills updated and
-counted when it is available. Tell the user this list up front.
+Bun. npx skills is optional. In environments that support it,
+npx skills can install a missing skill. Tell the user this list
+up front.
 
 ## Procedure
 
 1. **Install check.** Tell the user the requirements above, then
-   "Checking environment and updating skills...". This can take ten
-   seconds or so. Bun runs the check script. If Bun itself is
-   missing, offer to install it first (https://bun.sh). The script
-   cannot report its own missing runtime. Then, from this skill's
-   directory, run `bun scripts/check-install.ts`. When npx skills
-   is available, the script updates the companion skill and this
-   playbook, so this run uses the latest versions. It then checks
-   install provenance, the Semantius CLI and Bun. Follow its
-   verdicts together, not one at a time. A "stop" verdict means a
-   required piece is missing. Offer to install it. Install it if
-   the user says yes, then rerun the check. Stop only if the user
-   declines. A "warn" verdict means proceed, but tell the user
-   what the warning says. One warning needs your own check first:
-   the script cannot see uploaded skills, so missing npx
-   provenance does not prove the companion skill is missing. Check
-   your available skills for use-semantius and for semantius-cli.
+   "Checking requirements...". Bun runs the check script. If Bun
+   itself is missing, offer to install it first (https://bun.sh).
+   The script cannot report its own missing runtime. Then, from
+   this skill's directory, run `bun scripts/check-install.ts`.
+   The script checks install provenance, the Semantius CLI and
+   Bun. It does not update skills. Follow its verdicts together,
+   not one at a time. A "stop" verdict means a required piece is
+   missing. Offer to install it. Install it if the user says
+   yes, then rerun the check. Stop only if the user declines. A
+   "warn" verdict means proceed, but tell the user what the
+   warning says. One warning needs a separate check first: the
+   script cannot see uploaded skills, so missing npx provenance
+   does not prove the companion skill is missing. Check the
+   available skills for use-semantius and for semantius-cli.
    Either name counts as present, including an uploaded skill.
    Treat the companion skill as missing only if neither name is
-   available to you. In that case, offer to install it and stop
-   if the user declines. Re-read the companion skill and this
-   playbook after running the script, since an update may have
-   changed either one. Check the Semantius CLI version against
-   the companion skill docs. If the CLI is outdated, warn the
-   user and continue. Do not stop for an outdated CLI. If there
-   is no network, skip the version check.
+   available. If it is missing and this environment supports
+   npx skills, offer to install it with
+   `npx skills add semantius/semantius-cli`, then rerun the
+   check. If skills are uploaded or managed by this environment
+   and npx cannot install into it, npx will not fix this. Tell
+   the user to add or upload the companion skill from
+   https://github.com/semantius/semantius-cli through this
+   environment's skill settings or upload. The skill name is
+   use-semantius. It may appear as semantius-cli after upload.
+   Then rerun this step. Stop only if neither companion skill
+   is available and the user declines or cannot add it. Read
+   the companion skill instructions before building. Check the
+   Semantius CLI version against the companion skill docs. If
+   the CLI is outdated, warn the user and continue. Do not stop
+   for an outdated CLI. If there is no network, skip the
+   version check.
 
-2. **Module-exists check.** Tell the user "Checking your instance
+2. **Module-exists check.** Tell the user "Checking the instance
    for an existing module…". Then, from this skill's directory, run
    `bun scripts/check-module.ts`. It reports whether module
    `ats` ("Applicant Tracking System") already exists. It
@@ -181,9 +189,11 @@ counted when it is available. Tell the user this list up front.
    settled. Verify that module verification ends with
    "Nothing created or changed".
 
-5. **Report the counts first.** The final response opens with the
-   verification run's `first line:` unchanged: entities, fields,
-   rules and relationships created. These numbers are the headline
-   result and must always be shown. Never omit them, paraphrase
-   them, or partially restate them. Never skip the verification
-   run that produces them.
+5. **Report the counts first.** Start the final response with the
+   counts from verification: how many entities, fields, rules and
+   relationships were created. If the verification output starts
+   with a line containing those counts, copy that counts line
+   exactly as the first line of the final response. These numbers
+   are the headline result and must always be shown. Never omit
+   them, paraphrase them, or partially restate them. Never skip
+   the verification run that produces them.
