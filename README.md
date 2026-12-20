@@ -40,7 +40,6 @@ always-on agent (like Meta Muse or Grok Bot), or to one of the
 Install the playbook skill from github.com/semantius/ats-playbook
 ```
 
-
 ## Then instruct your agent
 
 After installation, instruct your agent to build the module:
