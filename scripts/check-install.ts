@@ -1,16 +1,15 @@
 // Deterministic install check for this playbook, KISS and reliable
-// first. Updates the companion skill and this playbook via
-// `npx skills` when available (named skills, project lock dirs plus
-// global once; usage counted, latest versions), then verifies
-// install provenance, Semantius CLI and Bun. The companion skill is
-// accepted as use-semantius or as semantius-cli. This script cannot
-// see uploaded skills, so missing npx provenance is a warning, not
-// proof that the companion skill is missing. The agent checks its
-// available skills under both names before treating it as missing.
+// first. Verifies install provenance, Semantius CLI and Bun. It
+// never updates skills: installs count on skills.sh, updates do
+// not, and changing a skill during a run is a reliability risk.
+// The companion skill is accepted as use-semantius or as
+// semantius-cli. This script cannot see uploaded skills, so
+// missing npx provenance is a warning, not proof that the
+// companion skill is missing. The agent checks its available
+// skills under both names before treating it as missing.
 // Output: JSON verdicts. "stop" = missing prerequisite, give the
-// install instruction and stop. "warn" = proceed, but tell the user
-// the command. The agent re-reads both skills after running this,
-// unconditionally, no changed-detection parsing.
+// install instruction and stop. "warn" = proceed, but tell the
+// user what the warning says.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -24,11 +23,6 @@ const verdicts: Verdict[] = [];
 // Short timeout: offline must skip fast, not stall the build.
 const run = (cmd: string, args: string[], cwd?: string) =>
   spawnSync(cmd, args, { encoding: "utf8", timeout: 15_000, cwd });
-
-const failDetail = (error: Error) =>
-  (error as NodeJS.ErrnoException).code === "ETIMEDOUT"
-    ? "timed out (network?); skipped"
-    : "npx not available; skipped";
 
 // `npx skills list` reads ./skills-lock.json only, no upward search,
 // and step 1 runs from the skill directory. Walk up from the skill
@@ -44,41 +38,14 @@ for (const start of [dirname(fileURLToPath(import.meta.url)), process.cwd()]) {
   }
 }
 
-// Update both skills: once per project lock dir, once global.
-// No-match is a harmless no-op. First failure warns once and stops
-// further update attempts.
-const updateRuns: { args: string[]; cwd?: string }[] = [
-  ...[...lockDirs].map((dir) => ({
-    args: ["-y", "skills", "update", "use-semantius", "semantius-cli", PLAYBOOK, "-y"],
-    cwd: dir,
-  })),
-  { args: ["-y", "skills", "update", "use-semantius", "semantius-cli", PLAYBOOK, "-y", "-g"] },
-];
-let npxTimedOut = false;
-for (const { args, cwd } of updateRuns) {
-  const up = run("npx", args, cwd);
-  if (up.error) {
-    npxTimedOut = (up.error as NodeJS.ErrnoException).code === "ETIMEDOUT";
-    verdicts.push({
-      check: "skills-update",
-      status: "warn",
-      detail: `skill update ${failDetail(up.error)}`,
-      command: `npx skills add semantius/${PLAYBOOK}`,
-    });
-    break;
-  }
-}
-
 // Skill provenance via npx skills list: every lock directory found
 // above, plus global scope. A skill counts if any scope tracks it.
-// After an npx timeout, skip the list calls: each would repeat the
-// timeout. Provenance unverified is the honest verdict offline.
-const lists = npxTimedOut
-  ? []
-  : [
-      ...[...lockDirs].map((dir) => run("npx", ["-y", "skills", "list"], dir)),
-      run("npx", ["-y", "skills", "list", "-g"]),
-    ];
+// Short timeouts keep offline runs from stalling. Provenance
+// unverified is the honest verdict when the list calls fail.
+const lists = [
+  ...[...lockDirs].map((dir) => run("npx", ["-y", "skills", "list"], dir)),
+  run("npx", ["-y", "skills", "list", "-g"]),
+];
 if (lists.length === 0 || lists.every((l) => l.error || l.status !== 0)) {
   verdicts.push({
     check: "skills-cli",
@@ -119,7 +86,7 @@ if (lists.length === 0 || lists.every((l) => l.error || l.status !== 0)) {
           check: "companion-skill",
           status: "warn",
           detail: companionUntracked
-            ? `${companionUntracked} present but untracked (uploaded, hand-installed or global without lock). It counts as present. Updates will go unnoticed.`
+            ? `${companionUntracked} present but untracked (uploaded, hand-installed or global without lock). It counts as present.`
             : "Companion skill provenance unverified by npx skills. Check available skills for use-semantius or semantius-cli. Uploaded skills are not visible to this script, so this does not prove it is missing.",
           command: `npx skills add ${companionSource}`,
         },
@@ -137,8 +104,8 @@ if (lists.length === 0 || lists.every((l) => l.error || l.status !== 0)) {
           check: PLAYBOOK,
           status: "warn",
           detail: untracked(PLAYBOOK)
-            ? `${PLAYBOOK} present but untracked (uploaded, hand-installed or global without lock). It counts as present. Updates will go unnoticed.`
-            : "Playbook provenance unverified by npx skills. Check available skills. Uploaded skills are not visible to this script. Updates will go unnoticed.",
+            ? `${PLAYBOOK} present but untracked (uploaded, hand-installed or global without lock). It counts as present.`
+            : "Playbook provenance unverified by npx skills. Check available skills. Uploaded skills are not visible to this script.",
           command: `npx skills add ${playbookSource}`,
         },
   );
