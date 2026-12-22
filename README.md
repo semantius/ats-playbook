@@ -2,7 +2,7 @@
 
 Free Applicant Tracking System (ATS) playbook skill: give it to Meta Muse,
 Grok Bot or Claude Code and your agent builds it for you: Application,
-Candidate, Department, Hiring Stage, and more.
+Candidate, Candidate Source, Department, and more.
 
 Hire faster with a connected pipeline from sourcing through offer
 acceptance. Your agent builds it as a module on
@@ -14,17 +14,16 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Applicant Tracking System module. The common setup includes
-Applicant tracking, Offers, Talent pools, Employee referrals, Requisitions,
-Job posting and distribution, Interviews and scorecards.
+Applicant tracking, Interviews and scorecards, Job postings, Offers.
 
-Common setup entities: Application, Candidate, Department, Hiring Stage,
-Hiring Team Member, Job, Location, Offer, Offer Approval, Offer Template,
-Talent Pool, Talent Pool Membership, Referral, Job Requisition, Requisition
-Approval, Job Board, Job Posting, Interview, Interviewer Assignment,
-Scorecard, Scorecard Criterion, Scorecard Template, Hiring Pipeline
-Template.
+Common setup entities: Application, Candidate, Candidate Source, Department,
+Hiring Stage, Hiring Team Member, Job, Location, Interview, Interview Type,
+Interviewer, Scorecard, Scorecard Attribute, Scorecard Rating, Application
+Answer, Application Question, Job Posting, Offer, Offer Template, Pipeline
+Template, Scorecard Template, Application Form.
 
-Also available in the questionnaire: Agency management.
+Also available in the questionnaire: Employee referrals, Approvals,
+Background checks, EEO self-identification.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common answers. If a module
@@ -47,18 +46,6 @@ After installation, instruct your agent to build the module:
 
 ```
 Build my Applicant Tracking System (ATS) module with Semantius.
-```
-
-Add your details to customize the system, for example:
-
-```
-Build my Applicant Tracking System (ATS) module with Semantius, for multiple
-office locations with location-specific hiring pipelines.
-```
-
-```
-Build my Applicant Tracking System (ATS) module with Semantius, with
-approval workflows before offers go out.
 ```
 
 Your agent checks what already exists on your Semantius instance. We
