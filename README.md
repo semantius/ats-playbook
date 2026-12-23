@@ -1,8 +1,8 @@
 # ATS Playbook
 
 Free Applicant Tracking System (ATS) playbook skill: give it to Meta Muse,
-Grok Bot or Claude Code and your agent builds it for you: Application,
-Candidate, Candidate Source, Department, and more.
+Grok Bot or Claude Code and your agent builds it for you: Application Stage
+Change, Candidate, Department, Hiring Pipeline, and more.
 
 Hire faster with a connected pipeline from sourcing through offer
 acceptance. Your agent builds it as a module on
@@ -14,16 +14,17 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Applicant Tracking System module. The common setup includes
-Applicant tracking, Interviews and scorecards, Job postings, Offers.
+Applicant tracking, Interview scheduling, Job posting and application forms,
+Job offers, Candidate messaging.
 
-Common setup entities: Application, Candidate, Candidate Source, Department,
-Hiring Stage, Hiring Team Member, Job, Location, Interview, Interview Type,
-Interviewer, Scorecard, Scorecard Attribute, Scorecard Rating, Application
-Answer, Application Question, Job Posting, Offer, Offer Template, Pipeline
-Template, Scorecard Template, Application Form.
+Common setup entities: Application Stage Change, Candidate, Department,
+Hiring Pipeline, Hiring Stage, Hiring Team Member, Job, Job Application,
+Location, Interview, Interviewer Assignment, Application Answer, Application
+Form, Application Question, Job Board, Job Posting, Job Offer, Offer Letter
+Template, Candidate Message, Message Template.
 
-Also available in the questionnaire: Employee referrals, Approvals,
-Background checks, EEO self-identification.
+Also available in the questionnaire: Interview scorecards, Background
+checks, Equal opportunity records.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common answers. If a module

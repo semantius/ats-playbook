@@ -3,12 +3,12 @@ name: ats-playbook
 description: >-
   Build a free Applicant Tracking System (ATS) module on Semantius. Use for
   requests to build an ATS, applicant tracking, recruiting, candidate tracking
-  or hiring pipeline system, in any wording. Typical entities: Application,
-  Candidate, Candidate Source, Department, Hiring Stage, Hiring Team Member,
-  Job, Location, Interview, Interview Type, Interviewer, Scorecard, Scorecard
-  Attribute, Scorecard Rating, Application Answer, Application Question, Job
-  Posting, Offer, Offer Template, Pipeline Template, Scorecard Template,
-  Application Form. Agent-first system of record: entities, relationships,
+  or hiring pipeline system, in any wording. Typical entities: Application
+  Stage Change, Candidate, Department, Hiring Pipeline, Hiring Stage, Hiring
+  Team Member, Job, Job Application, Location, Interview, Interviewer
+  Assignment, Application Answer, Application Form, Application Question, Job
+  Board, Job Posting, Job Offer, Offer Letter Template, Candidate Message,
+  Message Template. Agent-first system of record: entities, relationships,
   roles, permissions, rules and business logic, from a data model driven by
   metadata.
 ---
@@ -34,118 +34,140 @@ chosen.
 
 **Core:**
 
-- Applicant tracking. Entities: Application, Candidate, Candidate Source,
-  Department, Hiring Stage, Hiring Team Member, Job, Location. Conditional
-  entities: Pipeline Template (only when modeling question 1 answer a is
-  chosen). Lists: Employment Type, Rejection Reason. Platform labels:
-  Candidate Tag.
+- Applicant tracking. Entities: Application Stage Change, Candidate,
+  Department, Hiring Pipeline, Hiring Stage, Hiring Team Member, Job, Job
+  Application, Location. Conditional entities: Job Opening (only when modeling
+  question 1 answer b is chosen). Lists: Candidate Source, Employment Type,
+  Job Close Reason, Rejection Reason. Platform labels: Candidate Tag.
 
 **Common:**
 
-- Interviews and scorecards. Entities: Interview, Interview Type,
-  Interviewer, Scorecard, Scorecard Attribute, Scorecard Rating. Conditional
-  entities: Scorecard Template (only when modeling question 2 answer a is
-  chosen), Interview Template (only when modeling question 3 answer b is
+- Interview scheduling. Entities: Interview, Interviewer Assignment.
+  Conditional entities: Interview Loop (only when modeling question 3 answer b
+  is chosen). Lists: Interview Type.
+- Job posting and application forms. Entities: Application Answer,
+  Application Form, Application Question, Job Board, Job Posting. Conditional
+  entities: Board Placement (only when modeling question 2 answer b is
   chosen).
-- Job postings. Entities: Application Answer, Application Question, Job
-  Posting. Conditional entities: Application Form (only when modeling question
-  4 answer a is chosen). Lists: Job Board.
-- Offers. Entities: Offer, Offer Template.
+- Job offers. Entities: Job Offer, Offer Letter Template. Lists: Offer
+  Decline Reason.
+- Candidate messaging. Entities: Candidate Message, Message Template.
 
 **Also available:**
 
-- Employee referrals. Entities: Referral.
-- Approvals. Entities: Approval, Approval Flow. Conditional entities:
-  Approval Flow Template (only when modeling question 5 answer b is chosen).
+- Interview scorecards. Entities: Scorecard, Scorecard Criterion, Scorecard
+  Rating, Scorecard Template.
 - Background checks. Entities: Background Check.
-- EEO self-identification. Entities: EEO Self-Identification.
+- Equal opportunity records. Entities: Self-Identification Response.
 
-Similar products: Ashby, Greenhouse, Lever, SmartRecruiters, Workable,
-JazzHR, BambooHR.
+**On request:**
+
+These features are not part of the setup or the questionnaire. Do not offer
+them or ask about them. When the user asks for one, in the initial request
+or later, build it with these entities as the starting point.
+
+- Hiring approvals. Entities: Hiring Approval.
+- Employee Referrals. Entities: Employee Referral.
+- Job requisitions. Entities: Job Requisition.
+- Talent pools. Entities: Talent Pool.
+- Reference checks. Entities: Reference Check.
+- Recruiting Agencies. Entities: Agency Recruiter, Recruiting Agency.
+- Candidate assessments. Entities: Assessment Result, Candidate
+  Assessment.
+- Candidate Privacy. Entities: Candidate Consent, Privacy Request.
+- Outreach campaigns. Entities: Campaign Enrollment, Outreach Campaign.
+- Candidate Surveys. Entities: Candidate Survey, Candidate Survey
+  Response.
+- Recruiting Events. Entities: Event Attendee, Recruiting Event.
+
+Similar products: Ashby, Greenhouse, Lever, Workable, JazzHR,
+SmartRecruiters, Teamtailor, Breezy HR.
 
 **Notes (modeling facts the build applies):**
 
-- Employers covered by Title VII and the ADA (15 or more employees) and the
-  ADEA (20 or more employees) keep applications, resumes, job postings and
-  the records of hiring decisions, including why a candidate was not hired,
-  for at least one year from when the record was made or the decision was
-  taken, and longer while a discrimination charge is open.
-- Federal contractors and subcontractors above the contract thresholds
-  invite applicants to self-identify as protected veterans before and after
-  the offer, keep the answers confidential and apart from the application
-  file, and keep applicant records. The Section 503 invitation to
-  self-identify disability, and the related disability applicant data
-  collection, were rescinded effective September 21, 2026.
-- Employers that use background checks from a consumer reporting agency give
-  a standalone written disclosure and get written authorization before
-  ordering a consumer report on a candidate; before rejecting the candidate
-  based on the report, they send a pre-adverse action notice with a copy of
-  the report and the summary of rights, then an adverse action notice.
-- Employers hiring in states with pay transparency laws, such as California,
-  Colorado, Washington, New York and Illinois, include the pay scale or a
-  good-faith pay range in job postings and give it to applicants who ask.
-- Businesses covered by the California Consumer Privacy Act give job
-  applicants in California a notice at collection naming the personal
-  information collected, its purposes and how long it is kept, and honor
-  requests to know, correct and delete it.
-- Federal contractors and subcontractors covered by VEVRAA list job openings
-  with the state or local employment service delivery system so protected
-  veterans get priority referral, and keep a record of the listing.
-- Department is a shared reference entity owned by Core HR and also used by
-  Finance, Payroll, IT service management, workforce and headcount planning,
-  expense management and procurement: reuse it when the instance has it,
-  create it when absent, and link records to it rather than copying
-  department names as values.
-- Location is a shared reference entity owned by Facilities and also used by
-  Core HR, IT asset management, Payroll and Finance: reuse it when the
-  instance has it, create it when absent, and link records to it rather than
-  copying location names as values.
-- Each Job links to its people through Hiring Team Member: one entry per
-  person on the job with their role, such as hiring manager, recruiter,
-  coordinator or sourcer.
-- A Candidate is the person and each Application joins the person to one
-  Job; stage, status, source and rejection live on the Application, so one
-  person can apply to several jobs without a duplicate candidate.
-- Candidate holds the resume; schools and past employers stay in the resume
-  and in fields on Candidate, with no separate history entities.
-- Job Posting is its own entity under Job: one Job can have several Job
-  Postings, such as internal and external or one per location, each with its
-  own text, pay range and published status.
-- Each Scorecard links to its Application and, when it was given for one, to
-  its Interview, so feedback can be left without a booked interview.
-- Each Interview links to its interviewers through Interviewer: one entry
-  per person with their response status and role, such as lead or shadow.
-- Each Interview stands on its own and links to the Application; an onsite
-  day is several separate interviews, with no panel entity.
-- Each Scorecard rates the Scorecard Attributes one by one through Scorecard
-  Rating, one rating per attribute, beside its overall recommendation and
-  notes.
-- Each Job Posting links directly to the Job Boards it is published on, with
-  no per-board publication entity.
-- Each Job Posting belongs to one Job.
-- Each Application has one current Offer whose terms are edited in place,
-  with no separate version entity.
-- Offers start from an Offer Template that holds the letter and default
-  terms; each Offer picks one Offer Template.
-- Each Referral belongs to the Application it brought in, at most one per
-  Application, and reaches the Candidate through it.
-- Each Referral carries its bonus amount and paid status, with no separate
-  bonus entity.
-- Each Approval Flow lists its approvers in order, with no separate step
-  entity.
-- Each approver's decision is one Approval on the Job or Offer; the Job or
-  Offer shows its Approvals in order and their overall result, with no
-  separate request entity.
-- Each Background Check carries the disclosure and authorization dates, the
-  result and the pre-adverse and adverse action notice dates, with no
-  separate adverse action entity.
-- EEO Self-Identification is kept apart from the Application with its own
-  restricted access, linked to the Candidate and to the Application it came
-  with; only compliance roles can read it.
-- One EEO Self-Identification holds an applicant's self-identification
-  answers together, with no separate entity per form.
-- Every application asks the same self-identification questions, with no
-  question set entity.
+- The Background Check holds the date the candidate gave written permission.
+- Department is shared with other domains and owned by Core HR: reuse it
+  when it exists, otherwise create it, and link to it.
+- Location is shared with other domains and owned by Facilities Management:
+  reuse it when it exists, otherwise create it, and link to it.
+- United States, employers with 15 or more employees: keep applications and
+  other hiring records for at least one year from the making of the record
+  or the personnel action, and once a discrimination charge is filed, until
+  it is closed. The build must not delete these records on its own before
+  then.
+- California, employers with five or more employees: keep applications,
+  personnel records, selection criteria and automated decision data for four
+  years. The build must not delete these records on its own before then.
+- United States, federal contractors and subcontractors with a contract of
+  $200,000 or more: invite applicants to voluntarily identify protected
+  veteran status before and after the offer, and keep the answers
+  confidential and apart from the hiring decision. Since September 21, 2026
+  applicants are no longer asked about disability under Section 503. The
+  build must keep the answers out of view of the people who decide on the
+  application.
+- United States, employers that use outside background check companies:
+  before a report, give a written disclosure and get written permission;
+  before rejecting someone because of it, send a notice with a copy of the
+  report and the summary of rights; after it, send a final notice. The build
+  must record the permission and the notices on the Background Check.
+- United States, employers hiring in states with pay transparency laws, such
+  as California, Colorado, New York and Washington: state the pay range in
+  the job posting where state law requires it, in some states also the
+  benefits, and keep records of the pay ranges where the state asks for
+  them. The build must hold the pay range on the Job Posting.
+- California, businesses covered by the California Consumer Privacy Act with
+  California applicants: give applicants a privacy notice at collection and
+  answer their requests to see, correct or delete their personal
+  information, keeping a record of the requests. The build must allow a
+  Candidate's data to be shown, corrected and deleted when the applicant
+  asks.
+- United States, employers covered by Title VII with 15 or more employees,
+  with simplified records for employers with 100 or fewer employees: keep
+  records that show the effect of selection steps by sex, race and ethnic
+  group. In December 2026 the EEOC approved a final rule that rescinds the
+  selection standards of the Uniform Guidelines on Employee Selection
+  Procedures, including the four-fifths rule; the duty to keep these records
+  stays for now. The build must link each Self-Identification Response to
+  its Job Application so the impact can be reported.
+- New York City, employers that use an automated employment decision tool:
+  notify candidates before the tool scores them, and have the tool audited
+  for bias every year. The build must hold the date of the notice on the Job
+  Application when such a tool is used.
+- A Candidate is kept once and has a separate Job Application for each Job,
+  which carries the stage, status, source and dates.
+- Hiring Stages are set up in Hiring Pipelines, and each Job picks one. One
+  pipeline can serve every job, and a job with its own steps gets its own
+  pipeline.
+- Every move of a Job Application between Hiring Stages is kept as an
+  Application Stage Change with the stage, the date entered, the date left
+  and who moved it. The Job Application also shows its current stage.
+- The Candidate holds the resume and the current employer; past jobs and
+  schools are read in the resume.
+- Application Questions are grouped in Application Forms, and each Job
+  Posting uses one. A form can serve every posting or only one.
+- Each Job Posting holds its own description.
+- Interview Type is one shared list used by all jobs.
+- Each Interview holds its own instructions and length, entered when it is
+  scheduled.
+- Each interviewer in an Interview is kept as an Interviewer Assignment with
+  the role and the reply to the invitation. A Scorecard given for an
+  Interview names the Interviewer Assignment of its author.
+- Each Scorecard belongs to a Job Application and can name the Interview it
+  is about, so feedback can be given without a scheduled interview.
+- Scorecard Criteria are set up in Scorecard Templates, and each Scorecard
+  follows one. A template can serve all jobs or only one.
+- A Job Application has one Job Offer, which is updated when the terms
+  change and holds the current terms.
+- Offer letters are filled in from an Offer Letter Template, and each Job
+  Offer names the one it uses.
+- The Background Check holds one overall status and result; the single
+  screenings stay in the provider's report.
+- The Background Check holds the dates of the first and the final notice.
+- Each Self-Identification Response stands on its own, linked to its Job
+  Application, with its own access and retention, and is not deleted with
+  the application.
+- One Self-Identification Response holds all the voluntary answers of an
+  application.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -221,12 +243,12 @@ up front.
    fits your company. Or we can implement the common answers now."
 
    If the user chooses the common answers, or gives no preference, include
-   the core feature and the common features (Interviews and scorecards, Job
-   postings, Offers), apply any feature choices already named in the
-   request, and use the default modeling answers for included features. Also
-   available features (Employee referrals, Approvals, Background checks, EEO
-   self-identification) are included only when the request or questionnaire
-   chooses them.
+   the core feature and the common features (Interview scheduling, Job
+   posting and application forms, Job offers, Candidate messaging), apply
+   any feature choices already named in the request, and use the default
+   modeling answers for included features. Also available features
+   (Interview scorecards, Background checks, Equal opportunity records) are
+   included only when the request or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask one bundled optional-features
    question listing every optional feature with the entities it holds, the
@@ -238,101 +260,59 @@ up front.
    answer is chosen. A feature that is not included brings none of them.
 
    Then ask the modeling questions below one per message, in list order: the
-   question, the facts behind it, and its lettered answers in the same
-   message, then wait for the answer before the next. Skip a modeling
-   question when its feature was not included. Never ask for reply codes.
+   question, the line under it when there is one, and the texts of its
+   lettered answers in the same message, never their Builds lines, then wait
+   for the answer before the next. Skip a modeling question when its feature
+   was not included. Never ask for reply codes.
 
-   **Modeling question 1: How are the hiring stages of a job set up?**
+   **Modeling question 1: When you hire several people for one job, do you
+   track each position separately?**
 
-   Facts: About half of mid-sized organizations pick one of a few pipeline
-   templates for each job, because hourly and salaried roles, for example,
-   go through different stages; about three in ten use one set of stages for
-   every job, and the rest set stages job by job.
+   Choose yes if each position has its own start date or is approved and
+   filled on its own.
 
-   - **a.** Stages come from a pipeline template picked for each job → Adds
-     Pipeline Template, which holds its Hiring Stages in order; each Job picks
-     one Pipeline Template and uses its stages.
-   - **b.** One set of stages for every job → No Pipeline Template; every
-     Job uses the same Hiring Stages.
-   - **c.** Each job defines its own stages → No Pipeline Template; Hiring
-     Stages belong to one Job each.
+   - **a.** No, just how many people we need
 
-   **a** is the common answer and applies if you don't answer.
+     Builds: Job holds the number of people to hire, and filled positions
+     are counted from hired applications. No entity is added.
 
-   **Modeling question 2: Where are the criteria that interviewers rate on
-   their scorecards defined?**
+   - **b.** Yes, each position on its own
 
-   Facts: About half of mid-sized organizations reuse scorecard templates so
-   that similar roles are rated on the same criteria; about three in ten set
-   the criteria job by job, and the rest rate every job on one set of
-   criteria.
-
-   - **a.** Criteria come from scorecard templates → Adds Scorecard
-     Template, which holds its Scorecard Attributes; a Job picks Scorecard
-     Templates for its interviews.
-   - **b.** Each job defines its own criteria → No Scorecard Template;
-     Scorecard Attributes belong to one Job each.
-   - **c.** One set of criteria for every job → No Scorecard Template; every
-     Job rates the same Scorecard Attributes.
+     Builds: Adds Job Opening under Job, with its own status and target
+     start date. A Job has many Job Openings, and each is filled by one
+     hire.
 
    **a** is the common answer and applies if you don't answer.
 
-   **Modeling question 3: Where are the planned interviews of each hiring
-   stage defined?**
+   **Modeling question 2: Do you track the dates and cost of each job board
+   ad?**
 
-   Facts: Mid-sized organizations are close to an even split here: about
-   four in ten plan the interviews job by job, often by copying an earlier
-   job, because interview plans differ from role to role; the rest divide
-   between reusable interview templates and one shared set of interview
-   types.
+   Choose yes if you pay for ads and want to compare what each board costs.
 
-   - **a.** Each job defines its own interviews → No Interview Template;
-     each Job keeps its own Interview Types in its Hiring Stages.
-   - **b.** Interviews come from interview templates copied into each job →
-     Adds Interview Template; a Job copies templates into its stages as its
-     Interview Types, and each Interview Type may come from one Interview
-     Template.
-   - **c.** One shared set of interview types for every job → No Interview
-     Template; every Job picks its Interview Types from one shared set.
+   - **a.** No, just which boards a job is on
+
+     Builds: Job Posting links directly to its Job Boards. No linking entity
+     is added.
+
+   - **b.** Yes, dates and cost for each ad
+
+     Builds: Adds Board Placement between Job Posting and Job Board, with
+     start date, end date, status and cost.
 
    **a** is the common answer and applies if you don't answer.
 
-   **Modeling question 4: Where are the questions on the application form
-   defined?**
+   **Modeling question 3: When a candidate has several interviews on one
+   visit, do you plan them together as one set?**
 
-   Facts: About half of mid-sized organizations keep a few reusable
-   application forms and pick one for each job, so that, for example, all
-   hourly roles share the same knockout questions; about three in ten add
-   questions job by job, and the rest ask the same questions on every job.
+   - **a.** No, each interview on its own
 
-   - **a.** Questions come from an application form picked for each job →
-     Adds Application Form, which groups reusable Application Questions; each
-     Job picks one Application Form.
-   - **b.** Each job defines its own questions → No Application Form;
-     Application Questions belong to one Job each.
-   - **c.** One set of questions for every job → No Application Form; every
-     Job asks the same Application Questions.
+     Builds: Each Interview belongs directly to one Job Application. No
+     grouping entity is added.
 
-   **a** is the common answer and applies if you don't answer.
+   - **b.** Yes, as one set
 
-   **Modeling question 5: How are the approval flows for jobs and offers set
-   up?**
-
-   Ask only if Approvals is included.
-
-   Facts: About half of mid-sized organizations use one approval flow per
-   kind of approval, one for jobs and one for offers, because the same
-   people sign off whatever the department; about three in ten pick the flow
-   by department, location or job level, and the rest set the approvers job
-   by job or offer by offer.
-
-   - **a.** One approval flow per kind of approval → No Approval Flow
-     Template; every job or offer of a kind uses the same Approval Flow.
-   - **b.** Approval flows come from templates picked by rule → Adds
-     Approval Flow Template, picked by department, location or job level and
-     copied into an Approval Flow for each job or offer.
-   - **c.** Each job or offer has its own approval flow → No Approval Flow
-     Template; each Job or Offer gets its own Approval Flow.
+     Builds: Adds Interview Loop with its own status. An Interview Loop
+     belongs to one Job Application and holds several Interviews.
 
    **a** is the common answer and applies if you don't answer.
 
