@@ -69,10 +69,13 @@ against the user's instance.
 
 **Implementation notes (not part of the build):**
 
-What systems of this kind usually do with these entities beyond keeping
-their records, such as exchanging data with another system. The module works
-without it, with records entered by hand. Set none of it up during the
-build, and do not ask about it. Step 5 writes it down for the user.
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
 
 - Publishing to job boards (Job Posting): Send job postings to job boards
   such as Indeed and LinkedIn and take them down when the job closes.
@@ -90,6 +93,32 @@ build, and do not ask about it. Step 5 writes it down for the user.
   in Zoom, Teams or Google Meet.
 - New hire transfer to HR system (Candidate, Offer): Send the hired
   candidate's data to the HR system.
+- Background check ordering (Background Check): Order a check from a
+  screening company and take back status and result.
+- Candidate self-scheduling of interviews (Interview): Send the candidate
+  a booking link with free times and enter the interview they pick.
+- Collect candidates from LinkedIn (Candidate): Bring a person's public
+  profile, such as from LinkedIn, into the system with a browser extension.
+- Text messages to candidates (Candidate Message): Send and receive text
+  messages with candidates through a phone service.
+- Interview recording and notes (Interview): Record an interview, write it
+  down as text and summarize it.
+- AI candidate matching (Application): Compare applications with the job's
+  requirements by artificial intelligence and suggest which fit.
+- Connection to LinkedIn Recruiter (Candidate): Exchange candidates and
+  their status with LinkedIn Recruiter.
+- Assessment provider exchange (Assessment Result): Send a test from a
+  testing provider and bring back the score.
+- Scheduled deletion of candidate data (Application, Candidate): Delete or
+  anonymize candidates on a schedule when the retention time is over.
+- Detection of fake applications (Application): Check incoming
+  applications for false identities and mass applications and mark the
+  suspicious ones.
+- AI screening interviews (Application, Interview): Have an AI hold a
+  first interview with the candidate and take back its summary.
+- Collecting references through a service (Reference Check): Send
+  references a questionnaire through a reference service and take back the
+  answers.
 
 **On request:**
 
@@ -303,9 +332,9 @@ up front.
    Before that response, write `ats-automations-requirements.md` with the
    implementation notes whose entities are all in the module now, in the
    folder you work in, or hand it to the user as a file when there is none.
-   A note with an entity that was not built is left out. For each one: what
-   has to happen, the entities it works with, how the work is done by hand
-   until then, and what is to be decided (the tool, the connection, how
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
    often). Set nothing up and ask nothing. When no note is left, write no
    file.
 
