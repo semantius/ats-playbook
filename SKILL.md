@@ -67,59 +67,6 @@ against the user's instance.
 - Reference checks. Entities: Reference Check, Application.
 - Talent pools. Entities: Talent Pool, Talent Pool Member, Candidate.
 
-**Implementation notes (not part of the build):**
-
-What systems of this kind can do with these entities beyond keeping their
-records, such as exchanging data with another system, the most used first.
-The module works without it, with records entered by hand. A note belongs to
-all the entities it names: when one of them is not built, because the user
-left out its feature or the entity, the note is dropped too. Set none of it
-up during the build, and do not ask about it. Step 5 writes it down for the
-user.
-
-- Publishing to job boards (Job Posting): Send job postings to job boards
-  such as Indeed and LinkedIn and take them down when the job closes.
-- Careers page (Application, Candidate, Job Posting): Show open jobs on
-  the organization's website and take in applications from there.
-- Calendar sync (Interview): Read interviewers' free times from Google or
-  Outlook calendars and put interviews in them.
-- Resume parsing (Candidate, Education, Work Experience): Read an uploaded
-  resume and fill in the candidate's data from it.
-- Email sync (Candidate Message): Send candidate emails through the
-  recruiter's mailbox and bring the replies back.
-- Electronic signature of offers (Offer): Send the offer letter for
-  electronic signature and bring back the signed copy.
-- Video meeting links (Interview): Create a video meeting for an interview
-  in Zoom, Teams or Google Meet.
-- New hire transfer to HR system (Candidate, Offer): Send the hired
-  candidate's data to the HR system.
-- Background check ordering (Background Check): Order a check from a
-  screening company and take back status and result.
-- Candidate self-scheduling of interviews (Interview): Send the candidate
-  a booking link with free times and enter the interview they pick.
-- Collect candidates from LinkedIn (Candidate): Bring a person's public
-  profile, such as from LinkedIn, into the system with a browser extension.
-- Text messages to candidates (Candidate Message): Send and receive text
-  messages with candidates through a phone service.
-- Interview recording and notes (Interview): Record an interview, write it
-  down as text and summarize it.
-- AI candidate matching (Application): Compare applications with the job's
-  requirements by artificial intelligence and suggest which fit.
-- Connection to LinkedIn Recruiter (Candidate): Exchange candidates and
-  their status with LinkedIn Recruiter.
-- Assessment provider exchange (Assessment Result): Send a test from a
-  testing provider and bring back the score.
-- Scheduled deletion of candidate data (Application, Candidate): Delete or
-  anonymize candidates on a schedule when the retention time is over.
-- Detection of fake applications (Application): Check incoming
-  applications for false identities and mass applications and mark the
-  suspicious ones.
-- AI screening interviews (Application, Interview): Have an AI hold a
-  first interview with the candidate and take back its summary.
-- Collecting references through a service (Reference Check): Send
-  references a questionnaire through a reference service and take back the
-  answers.
-
 **On request:**
 
 These features are not part of the setup or the questionnaire. Step 3 tells
@@ -209,6 +156,59 @@ SmartRecruiters, Teamtailor.
   (veterans' hiring rules for federal contractors).
 - Background Check records when the written disclosure was given (Fair
   Credit Reporting Act).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Publishing to job boards (Job Posting): Send job postings to job boards
+  such as Indeed and LinkedIn and take them down when the job closes.
+- Careers page (Application, Candidate, Job Posting): Show open jobs on
+  the organization's website and take in applications from there.
+- Calendar sync (Interview): Read interviewers' free times from Google or
+  Outlook calendars and put interviews in them.
+- Resume parsing (Candidate, Education, Work Experience): Read an uploaded
+  resume and fill in the candidate's data from it.
+- Email sync (Candidate Message): Send candidate emails through the
+  recruiter's mailbox and bring the replies back.
+- Electronic signature of offers (Offer): Send the offer letter for
+  electronic signature and bring back the signed copy.
+- Video meeting links (Interview): Create a video meeting for an interview
+  in Zoom, Teams or Google Meet.
+- New hire transfer to HR system (Candidate, Offer): Send the hired
+  candidate's data to the HR system.
+- Background check ordering (Background Check): Order a check from a
+  screening company and take back status and result.
+- Candidate self-scheduling of interviews (Interview): Send the candidate
+  a booking link with free times and enter the interview they pick.
+- Collect candidates from LinkedIn (Candidate): Bring a person's public
+  profile, such as from LinkedIn, into the system with a browser extension.
+- Text messages to candidates (Candidate Message): Send and receive text
+  messages with candidates through a phone service.
+- Interview recording and notes (Interview): Record an interview, write it
+  down as text and summarize it.
+- AI candidate matching (Application): Compare applications with the job's
+  requirements by artificial intelligence and suggest which fit.
+- Connection to LinkedIn Recruiter (Candidate): Exchange candidates and
+  their status with LinkedIn Recruiter.
+- Assessment provider exchange (Assessment Result): Send a test from a
+  testing provider and bring back the score.
+- Scheduled deletion of candidate data (Application, Candidate): Delete or
+  anonymize candidates on a schedule when the retention time is over.
+- Detection of fake applications (Application): Check incoming
+  applications for false identities and mass applications and mark the
+  suspicious ones.
+- AI screening interviews (Application, Interview): Have an AI hold a
+  first interview with the candidate and take back its summary.
+- Collecting references through a service (Reference Check): Send
+  references a questionnaire through a reference service and take back the
+  answers.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
