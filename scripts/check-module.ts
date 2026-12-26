@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Applicant Tracking System";
 const MODULE_SLUG = "ats";
-const KEY_ENTITIES: string[] = ["Application","Candidate","Job","Hiring Stage","Department","Location","Application Answer","Application Question","Job Posting","Job Board","Job Board Posting","Email Template","Candidate Message","EEO Self-Identification","Interview","Interviewer","Hiring Team Member","Interview Feedback","Job Template","Offer","Application Form","Offer Letter Template","Hiring Process","Hiring Process Stage","Job Requisition","Requisition Approval","Referral","Employee","Candidate Tag","Interview Time Slot","Criterion Rating","Scorecard Criterion","Adverse Action Notice","Background Check","Candidate Education","Work Experience","Offer Approval"];
+const KEY_ENTITIES: string[] = ["Application","Candidate","Hiring Stage","Job","Department","Location","Interview","Interviewer Assignment","Job Posting","Job Board","Offer","Application Answer","Application Question","Candidate Message","Scorecard","EEO Response","Email Template","Hiring Team Member","Background Check","Adverse Action Notice","Referral","Offer Letter Template","Criterion Rating","Scorecard Criterion","Job Requisition","Candidate Tag","Hiring Process","Offer Approval","Job Template","Reference Check","Talent Pool","Talent Pool Member"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

@@ -2,7 +2,7 @@
 
 Free Applicant Tracking System (ATS) playbook skill: give it to Meta Muse,
 Grok Bot or Claude Code and your agent builds it for you: Application,
-Candidate, Job, Hiring Stage, and more.
+Candidate, Hiring Stage, Job, and more.
 
 Hire faster with a connected pipeline from sourcing through offer
 acceptance. Your agent builds it as a module on
@@ -14,22 +14,20 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Applicant Tracking System module. The common setup includes
-Applicant tracking, Jobs, Application questions, Job postings, Email
-templates, Candidate emails, Equal opportunity self-identification,
-Interview scheduling, Hiring teams, Interview feedback, Job description
-templates, Job offers, Reusable application forms, Offer letter templates,
-Hiring processes by job type.
+Application tracking, Jobs, Interviews, Job postings, Offers, Application
+questions, Candidate messages, Interview feedback, EEO responses, Email
+templates, Hiring teams, Background checks, Employee referrals, Offer letter
+templates.
 
-Common setup entities: Application, Candidate, Job, Hiring Stage,
-Department, Location, Application Answer, Application Question, Job Posting,
-Job Board, Job Board Posting, Email Template, Candidate Message, EEO
-Self-Identification, Interview, Interviewer, Hiring Team Member, Interview
-Feedback, Job Template, Offer, Application Form, Offer Letter Template,
-Hiring Process, Hiring Process Stage.
+Common setup entities: Application, Candidate, Hiring Stage, Job,
+Department, Location, Interview, Interviewer Assignment, Job Posting, Job
+Board, Offer, Application Answer, Application Question, Candidate Message,
+Scorecard, EEO Response, Email Template, Hiring Team Member, Background
+Check, Adverse Action Notice, Referral, Offer Letter Template.
 
-Also available in the questionnaire: Hiring requests and approvals, Employee
-referrals, Candidate tags, Candidate self-scheduling, Scorecards with set
-criteria, Background checks, Work history and education, Offer approvals.
+Also available in the questionnaire: Interview scorecards, Job requisitions,
+Candidate tags, Hiring processes per job, Offer approvals, Job templates,
+Reference checks, Talent pools.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module

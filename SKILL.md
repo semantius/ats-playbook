@@ -4,12 +4,11 @@ description: >-
   Build a free Applicant Tracking System (ATS) module on Semantius. Use for
   requests to build an ATS, applicant tracking, recruiting, candidate tracking
   or hiring pipeline system, in any wording. Typical entities: Application,
-  Candidate, Job, Hiring Stage, Department, Location, Application Answer,
-  Application Question, Job Posting, Job Board, Job Board Posting, Email
-  Template, Candidate Message, EEO Self-Identification, Interview,
-  Interviewer, Hiring Team Member, Interview Feedback, Job Template, Offer,
-  Application Form, Offer Letter Template, Hiring Process, Hiring Process
-  Stage. Agent-first system of record: entities, relationships, roles,
+  Candidate, Hiring Stage, Job, Department, Location, Interview, Interviewer
+  Assignment, Job Posting, Job Board, Offer, Application Answer, Application
+  Question, Candidate Message, Scorecard, EEO Response, Email Template, Hiring
+  Team Member, Background Check, Adverse Action Notice, Referral, Offer Letter
+  Template. Agent-first system of record: entities, relationships, roles,
   permissions, rules and business logic, from a data model driven by metadata.
 ---
 
@@ -30,87 +29,67 @@ against the user's instance.
 
 **Core:**
 
-- Applicant tracking. Entities: Application, Candidate, Job, Hiring Stage.
+- Application tracking. Entities: Application, Candidate, Hiring Stage, Job.
   Enums: Candidate Source, Rejection Reason, Withdrawal Reason.
-- Jobs. Entities: Job, Department, Location. Enums: Employment Type, Job
-  Close Reason.
+- Jobs. Entities: Job, Department, Location. Enums: Close Reason, Employment
+  Type.
+- Interviews. Entities: Interview, Application, Interviewer Assignment.
+  Enums: Interview Type.
+- Job postings. Entities: Job Posting, Job, Job Board, Location.
+- Offers. Entities: Offer, Application. Enums: Offer Decline Reason.
 - Application questions. Entities: Application Answer, Application Question,
-  Job Posting.
-- Job postings. Entities: Job Posting, Job Board, Job Board Posting,
-  Location.
-- Email templates. Entities: Email Template.
-- Candidate emails. Entities: Candidate Message.
-- Equal opportunity self-identification. Entities: EEO Self-Identification.
-  Enums: Race or Ethnicity Category.
+  Application, Job Posting.
+- Candidate messages. Entities: Candidate Message, Candidate.
 
 **Common:**
 
-- Interview scheduling. Entities: Interview, Interviewer. Enums: Interview
-  Type.
+- Interview feedback. Entities: Scorecard, Interview.
+- EEO responses. Entities: EEO Response, Application. Enums: Disability
+  Status, Race or Ethnicity, Veteran Status.
+- Email templates. Entities: Email Template, Candidate Message.
 - Hiring teams. Entities: Hiring Team Member. Enums: Hiring Team Role.
-- Interview feedback. Entities: Interview Feedback, Interview, Interviewer.
-- Job description templates. Entities: Job Template.
-- Job offers. Entities: Offer. Enums: Offer Decline Reason.
-- Reusable application forms. Entities: Application Form, Application
-  Answer, Application Question, Job Posting.
+- Background checks. Entities: Background Check, Adverse Action Notice,
+  Application.
+- Employee referrals. Entities: Referral, Application, Candidate, Job.
 - Offer letter templates. Entities: Offer Letter Template, Offer.
-- Hiring processes by job type. Entities: Hiring Process, Hiring Process
-  Stage, Hiring Stage.
 
 **Also available:**
 
-- Hiring requests and approvals. Entities: Job Requisition, Department,
-  Location, Requisition Approval. Enums: Employment Type.
-- Employee referrals. Entities: Referral, Employee.
-- Candidate tags. Entities: Candidate Tag.
-- Candidate self-scheduling. Entities: Interview Time Slot, Interview,
-  Interviewer.
-- Scorecards with set criteria. Entities: Criterion Rating, Scorecard
-  Criterion, Interview, Interview Feedback, Interviewer.
-- Background checks. Entities: Adverse Action Notice, Background Check.
-  Enums: Background Check Package.
-- Work history and education. Entities: Candidate Education, Work
-  Experience.
+- Interview scorecards. Entities: Criterion Rating, Scorecard Criterion,
+  Interview, Job, Scorecard.
+- Job requisitions. Entities: Job Requisition, Department, Job, Location.
+  Enums: Employment Type, Requisition Reason.
+- Candidate tags. Entities: Candidate Tag, Candidate.
+- Hiring processes per job. Entities: Hiring Process, Hiring Stage.
 - Offer approvals. Entities: Offer Approval, Offer.
+- Job templates. Entities: Job Template, Department, Job. Enums: Employment
+  Type.
+- Reference checks. Entities: Reference Check, Application.
+- Talent pools. Entities: Talent Pool, Talent Pool Member, Candidate.
 
-**Automations and requirements (not part of the build):**
+**Implementation notes (not part of the build):**
 
-What has to happen besides people entering records. An integration brings
-data from another system or sends it there. An automation repeats, or
-follows from a change in another record. A feature with either works without
-it, with records entered by hand. A requirement is a tool that Semantius
-does not have, and without it the feature does nothing. Set none of them up
-during the build. Step 5 writes them down for the user.
+What systems of this kind usually do with these entities beyond keeping
+their records, such as exchanging data with another system. The module works
+without it, with records entered by hand. Set none of it up during the
+build, and do not ask about it. Step 5 writes it down for the user.
 
-- Applicant tracking: integration, take in applications and resumes from
-  the careers page and the job boards.
-- Application questions: integration, show the questions on the online
-  application form and bring back the answers.
-- Job postings: integration, publish and take down postings on the careers
-  page and job boards.
-- Candidate emails: integration, send and receive through the company's
-  email system.
-- Equal opportunity self-identification: integration, show the voluntary
-  form with the online application and bring back the answers.
-- Interview scheduling: integration, keep interview times in sync with the
-  interviewers' calendars and send the invitations.
-- Job offers: integration, send the offer letter for electronic signature
-  and pass the accepted offer on to the HR system.
-- Offer letter templates: automation, when an offer is prepared, fill the
-  template with its details and create the letter.
-- Hiring requests and approvals: automation, when a request is approved,
-  open the job from it.
-- Employee referrals: integration, take in referrals from a form employees
-  fill in and keep the employee list in sync with the HR system.
-- Candidate self-scheduling: integration, read free times from the
-  interviewers' calendars and take the candidate's choice from a booking
-  page.
-- Background checks: integration, order the check from the screening
-  company and take status and result back.
-- Work history and education: integration, a resume parsing service fills
-  the entries from the resume.
-- Offer approvals: automation, when one approver agrees, ask the next one,
-  and release the offer after the last.
+- Publishing to job boards (Job Posting): Send job postings to job boards
+  such as Indeed and LinkedIn and take them down when the job closes.
+- Careers page (Application, Candidate, Job Posting): Show open jobs on
+  the organization's website and take in applications from there.
+- Calendar sync (Interview): Read interviewers' free times from Google or
+  Outlook calendars and put interviews in them.
+- Resume parsing (Candidate, Education, Work Experience): Read an uploaded
+  resume and fill in the candidate's data from it.
+- Email sync (Candidate Message): Send candidate emails through the
+  recruiter's mailbox and bring the replies back.
+- Electronic signature of offers (Offer): Send the offer letter for
+  electronic signature and bring back the signed copy.
+- Video meeting links (Interview): Create a video meeting for an interview
+  in Zoom, Teams or Google Meet.
+- New hire transfer to HR system (Candidate, Offer): Send the hired
+  candidate's data to the HR system.
 
 **On request:**
 
@@ -119,41 +98,53 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Candidate texting. Entities: Candidate Consent, Candidate Message.
-- Interview guides. Entities: Interview, Interview Guide, Interview
-  Question.
-- Reusable approval chains. Entities: Approval Chain, Approval Chain Step,
-  Department, Job Requisition, Offer, Offer Approval, Requisition Approval.
-- Scorecard templates. Entities: Criterion Rating, Interview, Interview
-  Feedback, Interviewer, Scorecard Criterion, Scorecard Template.
-- Talent pools. Entities: Talent Pool, Talent Pool Member.
+- Requisition approvals. Entities: Job Requisition, Requisition Approval.
 - Interview plans. Entities: Hiring Stage, Interview, Interview Plan,
   Planned Interview.
-- Reference checks. Entities: Reference Check.
-- Recruiting agencies. Entities: Agency Submission, Recruiting Agency.
-- Several open positions per job. Entities: Open Position.
-- Skills assessments. Entities: Assessment, Assessment Result.
-- Source tracking links. Entities: Job Posting, Tracking Link.
-- Automated candidate scoring. Entities: Candidate Score.
-- Several careers pages. Entities: Careers Page, Job Posting.
-- Candidate surveys. Entities: Candidate Survey, Candidate Survey
-  Response.
-- Outreach sequences. Entities: Candidate Message, Outreach Sequence,
-  Outreach Sequence Recipient, Outreach Sequence Step.
-- Record retention rules. Entities: Legal Hold, Retention Rule.
-- Referral bonuses. Entities: Employee, Referral, Referral Bonus.
-- Candidate privacy requests. Entities: Privacy Request.
-- Custom demographic questions. Entities: Demographic Answer, Demographic
+- Recruiting agencies. Entities: Agency Submission, Application,
+  Candidate, Job, Recruiting Agency.
+- Interview self-scheduling. Entities: Interview, Interview Slot.
+- Approval workflows. Entities: Approval Chain Step, Approval Workflow,
+  Job Requisition, Offer, Offer Approval, Requisition Approval.
+- Work history and education. Entities: Candidate, Education, Work
+  Experience.
+- Candidate assessments. Entities: Application, Assessment, Assessment
+  Result.
+- Interview guides. Entities: Interview, Interview Guide, Interview
   Question.
-- Interview recordings and transcripts. Entities: Interview, Interview
-  Recording.
-- Interviewer pools. Entities: Interview, Interviewer, Interviewer Pool,
-  Interviewer Pool Member.
-- Recruiting costs. Entities: Recruiting Expense.
-- Recruiting events. Entities: Event Attendee, Recruiting Event.
+- Referral bonuses. Entities: Employee, Referral, Referral Bonus.
+- Job boards. Entities: Job Advertisement, Job Board, Job Posting.
+- Openings. Entities: Opening.
+- Custom feedback forms. Entities: Feedback Answer, Feedback Form,
+  Feedback Question, Interview, Scorecard.
+- Scorecard templates. Entities: Scorecard Criterion, Scorecard Template,
+  Scorecard Template Criterion.
+- Outreach campaigns. Entities: Campaign Recipient, Campaign Step,
+  Candidate, Outreach Campaign.
+- Recruiting events. Entities: Candidate, Event Attendee, Recruiting
+  Event.
+- Candidate availability. Entities: Candidate Availability, Interview.
+- Interview loops. Entities: Interview, Interview Loop.
+- Interview question library. Entities: Interview Question, Interview
+  Question Assignment, Planned Interview.
+- Interviewer pools. Entities: Interviewer Pool, Interviewer Pool Member.
+- Question sets. Entities: Application Question, Question Set.
+- Recruiting expenses. Entities: Recruiting Expense.
+- Tracking links. Entities: Job Posting, Tracking Link.
+- Privacy requests. Entities: Candidate, Privacy Request.
+- Interview transcripts. Entities: Interview, Interview Transcript.
+- Pay ranges by location. Entities: Location, Pay Range.
+- Agency job assignments. Entities: Agency Assignment, Job, Recruiting
+  Agency.
+- AI candidate screening. Entities: AI Screening Result, Application.
+- Candidate consents. Entities: Candidate, Candidate Consent.
+- Candidate forms. Entities: Candidate Form, Candidate Form Response.
+- Candidate skills. Entities: Candidate, Candidate Skill, Job, Job Skill,
+  Skill.
+- Candidate surveys. Entities: Application, Candidate Survey, Candidate
+  Survey Response.
+- Careers pages. Entities: Careers Page, Job Posting.
 - Accommodation requests. Entities: Accommodation Request.
-- Bias audits of automated hiring tools. Entities: Automated Hiring Tool,
-  Bias Audit.
 
 **Related domains:**
 
@@ -162,22 +153,33 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Core HR (Department, Employee, Location)
-- Employee onboarding (Department, Employee, Location)
-- Workforce planning (Department, Employee, Location)
+- Employee onboarding (Employee, Location)
+- Core HR (Department, Employee, Location, Skill)
 - Background screening services
-- Contingent workforce management
-- Compensation management (Employee)
+- Workforce planning (Department)
+- Compensation management (Department, Employee)
+- Payroll (Department, Employee, Location)
 
-Similar products: Ashby, Greenhouse, Lever, Workable, JazzHR, BambooHR,
-SmartRecruiters, Breezy HR, Teamtailor.
+Similar products: Ashby, Greenhouse, JazzHR, Lever, Workable, BambooHR,
+SmartRecruiters, Teamtailor.
 
 **Notes (modeling facts the build applies):**
 
-- Application records whether a discrimination charge or lawsuit prevents
-  its deletion (federal hiring records law).
-- Candidate records the latest privacy request, its due date and the date it
-  was answered (California privacy law).
+- Each Job Posting is published on one job board or the careers page, with
+  its own publish and end dates; a job advertised in several places has one
+  posting for each.
+- Each Application Question is set for the job and asked on every posting of
+  that job.
+- Each Candidate Tag is one keyword on one candidate; a candidate can have
+  several.
+- Job Posting states the benefits beside the pay range (state pay
+  transparency laws).
+- Application records whether a discrimination charge is open (federal
+  recordkeeping rules).
+- EEO Response records whether it was given before or after the offer
+  (veterans' hiring rules for federal contractors).
+- Background Check records when the written disclosure was given (Fair
+  Credit Reporting Act).
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -251,19 +253,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Candidate texting, Interview guides, Reusable approval chains, Scorecard
-   templates, Talent pools and 20 more. Just ask if you want to see the full
-   list." This is information, not a question.
+   Requisition approvals, Interview plans, Recruiting agencies, Interview
+   self-scheduling, Approval workflows and 28 more. Just ask if you want to
+   see the full list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Interview scheduling, Hiring
-   teams, Interview feedback, Job description templates, Job offers,
-   Reusable application forms, Offer letter templates, Hiring processes by
-   job type), and apply any feature choices already named in the request.
-   Also available features (Hiring requests and approvals, Employee
-   referrals, Candidate tags, Candidate self-scheduling, Scorecards with set
-   criteria, Background checks, Work history and education, Offer approvals)
-   are included only when the request or questionnaire chooses them.
+   core features and the common features (Interview feedback, EEO responses,
+   Email templates, Hiring teams, Background checks, Employee referrals,
+   Offer letter templates), and apply any feature choices already named in
+   the request. Also available features (Interview scorecards, Job
+   requisitions, Candidate tags, Hiring processes per job, Offer approvals,
+   Job templates, Reference checks, Talent pools) are included only when the
+   request or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -299,16 +300,17 @@ up front.
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
 
-   Before that response, write `ats-automations-requirements.md` for the
-   included features listed under "Automations and requirements", in the
+   Before that response, write `ats-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
    folder you work in, or hand it to the user as a file when there is none.
-   For each one: the kind, what has to happen, which entities it writes to,
-   how the work is done by hand until then, and what is to be decided (the
-   tool, the connection, how often). Set nothing up and ask nothing. When no
-   included feature is listed there, write no file.
+   A note with an entity that was not built is left out. For each one: what
+   has to happen, the entities it works with, how the work is done by hand
+   until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
 
    After the counts, tell the user in one sentence where the file is and
-   that the module works without the integrations and automations.
+   that the module works without it.
 
    The user can have any of them set up later, in a separate session, or
    connect it with a tool such as Zapier. When you are asked to, pick the
