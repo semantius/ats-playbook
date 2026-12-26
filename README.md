@@ -1,8 +1,8 @@
 # ATS Playbook
 
 Free Applicant Tracking System (ATS) playbook skill: give it to Meta Muse,
-Grok Bot or Claude Code and your agent builds it for you: Application Stage
-Change, Candidate, Department, Hiring Pipeline, and more.
+Grok Bot or Claude Code and your agent builds it for you: Application,
+Candidate, Job, Hiring Stage, and more.
 
 Hire faster with a connected pipeline from sourcing through offer
 acceptance. Your agent builds it as a module on
@@ -14,20 +14,25 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Applicant Tracking System module. The common setup includes
-Applicant tracking, Interview scheduling, Job posting and application forms,
-Job offers, Candidate messaging.
+Applicant tracking, Jobs, Application questions, Job postings, Email
+templates, Candidate emails, Equal opportunity self-identification,
+Interview scheduling, Hiring teams, Interview feedback, Job description
+templates, Job offers, Reusable application forms, Offer letter templates,
+Hiring processes by job type.
 
-Common setup entities: Application Stage Change, Candidate, Department,
-Hiring Pipeline, Hiring Stage, Hiring Team Member, Job, Job Application,
-Location, Interview, Interviewer Assignment, Application Answer, Application
-Form, Application Question, Job Board, Job Posting, Job Offer, Offer Letter
-Template, Candidate Message, Message Template.
+Common setup entities: Application, Candidate, Job, Hiring Stage,
+Department, Location, Application Answer, Application Question, Job Posting,
+Job Board, Job Board Posting, Email Template, Candidate Message, EEO
+Self-Identification, Interview, Interviewer, Hiring Team Member, Interview
+Feedback, Job Template, Offer, Application Form, Offer Letter Template,
+Hiring Process, Hiring Process Stage.
 
-Also available in the questionnaire: Interview scorecards, Background
-checks, Equal opportunity records.
+Also available in the questionnaire: Hiring requests and approvals, Employee
+referrals, Candidate tags, Candidate self-scheduling, Scorecards with set
+criteria, Background checks, Work history and education, Offer approvals.
 
 We recommend a short questionnaire first, so the setup fits your
-company. Or your agent can implement the common answers. If a module
+company. Or your agent can implement the common setup. If a module
 like this already exists, it extends it instead of rebuilding.
 
 ## Install
@@ -51,7 +56,7 @@ Build my Applicant Tracking System (ATS) module with Semantius.
 
 Your agent checks what already exists on your Semantius instance. We
 recommend a short questionnaire first, so the setup fits your company.
-Or your agent can implement the common answers. Then it shows the
+Or your agent can implement the common setup. Then it shows the
 entity list and builds it. You need a Semantius instance; the free tier is
 enough to start.
 

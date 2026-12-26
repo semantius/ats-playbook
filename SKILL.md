@@ -3,14 +3,14 @@ name: ats-playbook
 description: >-
   Build a free Applicant Tracking System (ATS) module on Semantius. Use for
   requests to build an ATS, applicant tracking, recruiting, candidate tracking
-  or hiring pipeline system, in any wording. Typical entities: Application
-  Stage Change, Candidate, Department, Hiring Pipeline, Hiring Stage, Hiring
-  Team Member, Job, Job Application, Location, Interview, Interviewer
-  Assignment, Application Answer, Application Form, Application Question, Job
-  Board, Job Posting, Job Offer, Offer Letter Template, Candidate Message,
-  Message Template. Agent-first system of record: entities, relationships,
-  roles, permissions, rules and business logic, from a data model driven by
-  metadata.
+  or hiring pipeline system, in any wording. Typical entities: Application,
+  Candidate, Job, Hiring Stage, Department, Location, Application Answer,
+  Application Question, Job Posting, Job Board, Job Board Posting, Email
+  Template, Candidate Message, EEO Self-Identification, Interview,
+  Interviewer, Hiring Team Member, Interview Feedback, Job Template, Offer,
+  Application Form, Offer Letter Template, Hiring Process, Hiring Process
+  Stage. Agent-first system of record: entities, relationships, roles,
+  permissions, rules and business logic, from a data model driven by metadata.
 ---
 
 # ATS Playbook
@@ -19,155 +19,165 @@ Build an Applicant Tracking System (ATS) module on the
 [Semantius](https://www.semantius.com) operational data platform.
 Whether it already exists on the user's instance is unknown until the
 module-exists check below. If it exists, extend it. If it does not
-exist, build it new. The user's request, in domain-name-only form:
+exist, build it new.
 
-> "Build my Applicant Tracking System (ATS) module with Semantius."
-
-Features. The core feature is always included. Common features
-are included in the common setup. Also available features are
-included only when the user chooses them in the questionnaire.
-Every entity, list and platform label belongs to exactly one
-feature, adjusted only by naming rules and by deduplication
-against the user's instance. A conditional entity belongs to its
-feature and is created only when the named modeling answer is
-chosen.
+Features. The core features are always included. Common features are
+included in the common setup. Also available features are included only when
+the user chooses them in the questionnaire. Every entity and enum belongs to
+every feature that needs it and is built once, when at least one of its
+features is included, adjusted only by naming rules and by deduplication
+against the user's instance.
 
 **Core:**
 
-- Applicant tracking. Entities: Application Stage Change, Candidate,
-  Department, Hiring Pipeline, Hiring Stage, Hiring Team Member, Job, Job
-  Application, Location. Conditional entities: Job Opening (only when modeling
-  question 1 answer b is chosen). Lists: Candidate Source, Employment Type,
-  Job Close Reason, Rejection Reason. Platform labels: Candidate Tag.
+- Applicant tracking. Entities: Application, Candidate, Job, Hiring Stage.
+  Enums: Candidate Source, Rejection Reason, Withdrawal Reason.
+- Jobs. Entities: Job, Department, Location. Enums: Employment Type, Job
+  Close Reason.
+- Application questions. Entities: Application Answer, Application Question,
+  Job Posting.
+- Job postings. Entities: Job Posting, Job Board, Job Board Posting,
+  Location.
+- Email templates. Entities: Email Template.
+- Candidate emails. Entities: Candidate Message.
+- Equal opportunity self-identification. Entities: EEO Self-Identification.
+  Enums: Race or Ethnicity Category.
 
 **Common:**
 
-- Interview scheduling. Entities: Interview, Interviewer Assignment.
-  Conditional entities: Interview Loop (only when modeling question 3 answer b
-  is chosen). Lists: Interview Type.
-- Job posting and application forms. Entities: Application Answer,
-  Application Form, Application Question, Job Board, Job Posting. Conditional
-  entities: Board Placement (only when modeling question 2 answer b is
-  chosen).
-- Job offers. Entities: Job Offer, Offer Letter Template. Lists: Offer
-  Decline Reason.
-- Candidate messaging. Entities: Candidate Message, Message Template.
+- Interview scheduling. Entities: Interview, Interviewer. Enums: Interview
+  Type.
+- Hiring teams. Entities: Hiring Team Member. Enums: Hiring Team Role.
+- Interview feedback. Entities: Interview Feedback, Interview, Interviewer.
+- Job description templates. Entities: Job Template.
+- Job offers. Entities: Offer. Enums: Offer Decline Reason.
+- Reusable application forms. Entities: Application Form, Application
+  Answer, Application Question, Job Posting.
+- Offer letter templates. Entities: Offer Letter Template, Offer.
+- Hiring processes by job type. Entities: Hiring Process, Hiring Process
+  Stage, Hiring Stage.
 
 **Also available:**
 
-- Interview scorecards. Entities: Scorecard, Scorecard Criterion, Scorecard
-  Rating, Scorecard Template.
-- Background checks. Entities: Background Check.
-- Equal opportunity records. Entities: Self-Identification Response.
+- Hiring requests and approvals. Entities: Job Requisition, Department,
+  Location, Requisition Approval. Enums: Employment Type.
+- Employee referrals. Entities: Referral, Employee.
+- Candidate tags. Entities: Candidate Tag.
+- Candidate self-scheduling. Entities: Interview Time Slot, Interview,
+  Interviewer.
+- Scorecards with set criteria. Entities: Criterion Rating, Scorecard
+  Criterion, Interview, Interview Feedback, Interviewer.
+- Background checks. Entities: Adverse Action Notice, Background Check.
+  Enums: Background Check Package.
+- Work history and education. Entities: Candidate Education, Work
+  Experience.
+- Offer approvals. Entities: Offer Approval, Offer.
+
+**Automations and requirements (not part of the build):**
+
+What has to happen besides people entering records. An integration brings
+data from another system or sends it there. An automation repeats, or
+follows from a change in another record. A feature with either works without
+it, with records entered by hand. A requirement is a tool that Semantius
+does not have, and without it the feature does nothing. Set none of them up
+during the build. Step 5 writes them down for the user.
+
+- Applicant tracking: integration, take in applications and resumes from
+  the careers page and the job boards.
+- Application questions: integration, show the questions on the online
+  application form and bring back the answers.
+- Job postings: integration, publish and take down postings on the careers
+  page and job boards.
+- Candidate emails: integration, send and receive through the company's
+  email system.
+- Equal opportunity self-identification: integration, show the voluntary
+  form with the online application and bring back the answers.
+- Interview scheduling: integration, keep interview times in sync with the
+  interviewers' calendars and send the invitations.
+- Job offers: integration, send the offer letter for electronic signature
+  and pass the accepted offer on to the HR system.
+- Offer letter templates: automation, when an offer is prepared, fill the
+  template with its details and create the letter.
+- Hiring requests and approvals: automation, when a request is approved,
+  open the job from it.
+- Employee referrals: integration, take in referrals from a form employees
+  fill in and keep the employee list in sync with the HR system.
+- Candidate self-scheduling: integration, read free times from the
+  interviewers' calendars and take the candidate's choice from a booking
+  page.
+- Background checks: integration, order the check from the screening
+  company and take status and result back.
+- Work history and education: integration, a resume parsing service fills
+  the entries from the resume.
+- Offer approvals: automation, when one approver agrees, ask the next one,
+  and release the offer after the last.
 
 **On request:**
 
-These features are not part of the setup or the questionnaire. Do not offer
-them or ask about them. When the user asks for one, in the initial request
-or later, build it with these entities as the starting point.
+These features are not part of the setup or the questionnaire. Step 3 tells
+the user that they exist. Show the whole list when the user wants to see it.
+When the user asks for one, in the initial request or later, build it with
+these entities as the starting point. Reuse the ones the module already has.
 
-- Hiring approvals. Entities: Hiring Approval.
-- Employee Referrals. Entities: Employee Referral.
-- Job requisitions. Entities: Job Requisition.
-- Talent pools. Entities: Talent Pool.
+- Candidate texting. Entities: Candidate Consent, Candidate Message.
+- Interview guides. Entities: Interview, Interview Guide, Interview
+  Question.
+- Reusable approval chains. Entities: Approval Chain, Approval Chain Step,
+  Department, Job Requisition, Offer, Offer Approval, Requisition Approval.
+- Scorecard templates. Entities: Criterion Rating, Interview, Interview
+  Feedback, Interviewer, Scorecard Criterion, Scorecard Template.
+- Talent pools. Entities: Talent Pool, Talent Pool Member.
+- Interview plans. Entities: Hiring Stage, Interview, Interview Plan,
+  Planned Interview.
 - Reference checks. Entities: Reference Check.
-- Recruiting Agencies. Entities: Agency Recruiter, Recruiting Agency.
-- Candidate assessments. Entities: Assessment Result, Candidate
-  Assessment.
-- Candidate Privacy. Entities: Candidate Consent, Privacy Request.
-- Outreach campaigns. Entities: Campaign Enrollment, Outreach Campaign.
-- Candidate Surveys. Entities: Candidate Survey, Candidate Survey
+- Recruiting agencies. Entities: Agency Submission, Recruiting Agency.
+- Several open positions per job. Entities: Open Position.
+- Skills assessments. Entities: Assessment, Assessment Result.
+- Source tracking links. Entities: Job Posting, Tracking Link.
+- Automated candidate scoring. Entities: Candidate Score.
+- Several careers pages. Entities: Careers Page, Job Posting.
+- Candidate surveys. Entities: Candidate Survey, Candidate Survey
   Response.
-- Recruiting Events. Entities: Event Attendee, Recruiting Event.
+- Outreach sequences. Entities: Candidate Message, Outreach Sequence,
+  Outreach Sequence Recipient, Outreach Sequence Step.
+- Record retention rules. Entities: Legal Hold, Retention Rule.
+- Referral bonuses. Entities: Employee, Referral, Referral Bonus.
+- Candidate privacy requests. Entities: Privacy Request.
+- Custom demographic questions. Entities: Demographic Answer, Demographic
+  Question.
+- Interview recordings and transcripts. Entities: Interview, Interview
+  Recording.
+- Interviewer pools. Entities: Interview, Interviewer, Interviewer Pool,
+  Interviewer Pool Member.
+- Recruiting costs. Entities: Recruiting Expense.
+- Recruiting events. Entities: Event Attendee, Recruiting Event.
+- Accommodation requests. Entities: Accommodation Request.
+- Bias audits of automated hiring tools. Entities: Automated Hiring Tool,
+  Bias Audit.
 
-Similar products: Ashby, Greenhouse, Lever, Workable, JazzHR,
-SmartRecruiters, Teamtailor, Breezy HR.
+**Related domains:**
+
+These are separate systems next to this one, not part of this module, each
+with the entities it shares with this playbook. A shared entity may already
+exist on the instance, also under another name: look for it first and link
+to it.
+
+- Core HR (Department, Employee, Location)
+- Employee onboarding (Department, Employee, Location)
+- Workforce planning (Department, Employee, Location)
+- Background screening services
+- Contingent workforce management
+- Compensation management (Employee)
+
+Similar products: Ashby, Greenhouse, Lever, Workable, JazzHR, BambooHR,
+SmartRecruiters, Breezy HR, Teamtailor.
 
 **Notes (modeling facts the build applies):**
 
-- The Background Check holds the date the candidate gave written permission.
-- Department is shared with other domains and owned by Core HR: reuse it
-  when it exists, otherwise create it, and link to it.
-- Location is shared with other domains and owned by Facilities Management:
-  reuse it when it exists, otherwise create it, and link to it.
-- United States, employers with 15 or more employees: keep applications and
-  other hiring records for at least one year from the making of the record
-  or the personnel action, and once a discrimination charge is filed, until
-  it is closed. The build must not delete these records on its own before
-  then.
-- California, employers with five or more employees: keep applications,
-  personnel records, selection criteria and automated decision data for four
-  years. The build must not delete these records on its own before then.
-- United States, federal contractors and subcontractors with a contract of
-  $200,000 or more: invite applicants to voluntarily identify protected
-  veteran status before and after the offer, and keep the answers
-  confidential and apart from the hiring decision. Since September 21, 2026
-  applicants are no longer asked about disability under Section 503. The
-  build must keep the answers out of view of the people who decide on the
-  application.
-- United States, employers that use outside background check companies:
-  before a report, give a written disclosure and get written permission;
-  before rejecting someone because of it, send a notice with a copy of the
-  report and the summary of rights; after it, send a final notice. The build
-  must record the permission and the notices on the Background Check.
-- United States, employers hiring in states with pay transparency laws, such
-  as California, Colorado, New York and Washington: state the pay range in
-  the job posting where state law requires it, in some states also the
-  benefits, and keep records of the pay ranges where the state asks for
-  them. The build must hold the pay range on the Job Posting.
-- California, businesses covered by the California Consumer Privacy Act with
-  California applicants: give applicants a privacy notice at collection and
-  answer their requests to see, correct or delete their personal
-  information, keeping a record of the requests. The build must allow a
-  Candidate's data to be shown, corrected and deleted when the applicant
-  asks.
-- United States, employers covered by Title VII with 15 or more employees,
-  with simplified records for employers with 100 or fewer employees: keep
-  records that show the effect of selection steps by sex, race and ethnic
-  group. In December 2026 the EEOC approved a final rule that rescinds the
-  selection standards of the Uniform Guidelines on Employee Selection
-  Procedures, including the four-fifths rule; the duty to keep these records
-  stays for now. The build must link each Self-Identification Response to
-  its Job Application so the impact can be reported.
-- New York City, employers that use an automated employment decision tool:
-  notify candidates before the tool scores them, and have the tool audited
-  for bias every year. The build must hold the date of the notice on the Job
-  Application when such a tool is used.
-- A Candidate is kept once and has a separate Job Application for each Job,
-  which carries the stage, status, source and dates.
-- Hiring Stages are set up in Hiring Pipelines, and each Job picks one. One
-  pipeline can serve every job, and a job with its own steps gets its own
-  pipeline.
-- Every move of a Job Application between Hiring Stages is kept as an
-  Application Stage Change with the stage, the date entered, the date left
-  and who moved it. The Job Application also shows its current stage.
-- The Candidate holds the resume and the current employer; past jobs and
-  schools are read in the resume.
-- Application Questions are grouped in Application Forms, and each Job
-  Posting uses one. A form can serve every posting or only one.
-- Each Job Posting holds its own description.
-- Interview Type is one shared list used by all jobs.
-- Each Interview holds its own instructions and length, entered when it is
-  scheduled.
-- Each interviewer in an Interview is kept as an Interviewer Assignment with
-  the role and the reply to the invitation. A Scorecard given for an
-  Interview names the Interviewer Assignment of its author.
-- Each Scorecard belongs to a Job Application and can name the Interview it
-  is about, so feedback can be given without a scheduled interview.
-- Scorecard Criteria are set up in Scorecard Templates, and each Scorecard
-  follows one. A template can serve all jobs or only one.
-- A Job Application has one Job Offer, which is updated when the terms
-  change and holds the current terms.
-- Offer letters are filled in from an Offer Letter Template, and each Job
-  Offer names the one it uses.
-- The Background Check holds one overall status and result; the single
-  screenings stay in the provider's report.
-- The Background Check holds the dates of the first and the final notice.
-- Each Self-Identification Response stands on its own, linked to its Job
-  Application, with its own access and retention, and is not deleted with
-  the application.
-- One Self-Identification Response holds all the voluntary answers of an
-  application.
+- Application records whether a discrimination charge or lawsuit prevents
+  its deletion (federal hiring records law).
+- Candidate records the latest privacy request, its due date and the date it
+  was answered (California privacy law).
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -226,103 +236,54 @@ up front.
    twin. Inspect existing entities (users, departments, people)
    and reuse them through the companion skill's deduplication.
 
-3. **Questionnaire or common answers.** The features above and the
-   modeling questions below decide the scope. Fields, lifecycle
+3. **Questionnaire or common setup.** The features above decide the
+   scope: every entity is in at least one of them. Fields, lifecycle
    states, who takes each step and the instance comparison are
-   left to the companion skill. Do not present entities,
-   relationships, states, cardinalities or roles before this step.
-   The companion skill shows the decided entity list once, before
-   anything is created.
+   left to the companion skill. Start with the features. The
+   companion skill shows the full entity list after this step,
+   before anything is created. If the user asks for details
+   earlier, show them.
 
-   First read the initial request against the features and modeling
-   questions below. A feature or modeling choice the request already
-   answers, in either direction, is taken as answered and is not asked
-   again.
+   First read the initial request against the features above. A feature the
+   request already asks for or rules out is taken as answered and is not
+   asked again.
 
    Then ask upfront: "We recommend a short questionnaire first, so the setup
-   fits your company. Or we can implement the common answers now."
+   fits your company. Or we can implement the common setup now." In the same
+   message, tell the user what else is possible: "On request we can also add
+   Candidate texting, Interview guides, Reusable approval chains, Scorecard
+   templates, Talent pools and 20 more. Just ask if you want to see the full
+   list." This is information, not a question.
 
-   If the user chooses the common answers, or gives no preference, include
-   the core feature and the common features (Interview scheduling, Job
-   posting and application forms, Job offers, Candidate messaging), apply
-   any feature choices already named in the request, and use the default
-   modeling answers for included features. Also available features
-   (Interview scorecards, Background checks, Equal opportunity records) are
-   included only when the request or questionnaire chooses them.
+   If the user chooses the common setup, or gives no preference, include the
+   core features and the common features (Interview scheduling, Hiring
+   teams, Interview feedback, Job description templates, Job offers,
+   Reusable application forms, Offer letter templates, Hiring processes by
+   job type), and apply any feature choices already named in the request.
+   Also available features (Hiring requests and approvals, Employee
+   referrals, Candidate tags, Candidate self-scheduling, Scorecards with set
+   criteria, Background checks, Work history and education, Offer approvals)
+   are included only when the request or questionnaire chooses them.
 
-   If the user chooses the questionnaire, ask one bundled optional-features
-   question listing every optional feature with the entities it holds, the
-   common features marked as common. The core feature is always included and
-   is not listed. Take the answer in one reply: "all", "none", "common", or
-   the features the user wants. With one optional feature, ask in the
-   singular. An included feature brings all its entities, lists and platform
-   labels. Its conditional entities are created only when the named modeling
-   answer is chosen. A feature that is not included brings none of them.
+   If the user chooses the questionnaire, ask which features to include, in
+   two messages. The core features are always included and are not listed.
+   List the common features with the entities each holds, say "We recommend
+   including all of these" and ask whether the user wants them all. The
+   reply is "all", "none" or the features the user wants. After the answer,
+   list the also available features the same way, without a recommendation,
+   and ask "Do you want any of these too?" The reply is "none", "all" or the
+   features the user wants. With one feature in a list, ask in the singular.
+   An included feature brings all its entities and enums. A feature that is
+   not included brings none of them. An entity that an included feature also
+   has is still built.
 
-   Then ask the modeling questions below one per message, in list order: the
-   question, the line under it when there is one, and the texts of its
-   lettered answers in the same message, never their Builds lines, then wait
-   for the answer before the next. Skip a modeling question when its feature
-   was not included. Never ask for reply codes.
-
-   **Modeling question 1: When you hire several people for one job, do you
-   track each position separately?**
-
-   Choose yes if each position has its own start date or is approved and
-   filled on its own.
-
-   - **a.** No, just how many people we need
-
-     Builds: Job holds the number of people to hire, and filled positions
-     are counted from hired applications. No entity is added.
-
-   - **b.** Yes, each position on its own
-
-     Builds: Adds Job Opening under Job, with its own status and target
-     start date. A Job has many Job Openings, and each is filled by one
-     hire.
-
-   **a** is the common answer and applies if you don't answer.
-
-   **Modeling question 2: Do you track the dates and cost of each job board
-   ad?**
-
-   Choose yes if you pay for ads and want to compare what each board costs.
-
-   - **a.** No, just which boards a job is on
-
-     Builds: Job Posting links directly to its Job Boards. No linking entity
-     is added.
-
-   - **b.** Yes, dates and cost for each ad
-
-     Builds: Adds Board Placement between Job Posting and Job Board, with
-     start date, end date, status and cost.
-
-   **a** is the common answer and applies if you don't answer.
-
-   **Modeling question 3: When a candidate has several interviews on one
-   visit, do you plan them together as one set?**
-
-   - **a.** No, each interview on its own
-
-     Builds: Each Interview belongs directly to one Job Application. No
-     grouping entity is added.
-
-   - **b.** Yes, as one set
-
-     Builds: Adds Interview Loop with its own status. An Interview Loop
-     belongs to one Job Application and holds several Interviews.
-
-   **a** is the common answer and applies if you don't answer.
-
-   After the questionnaire or common answers, do not ask a second scope
+   After the questionnaire or the common setup, do not ask a second scope
    question.
 
 4. **Build** per the companion skill, as module
    "Applicant Tracking System" with slug `ats`, exactly
    that name and slug, so the next run's check finds it. The
-   decided entity list, adjusted by the modeling answers, is the
+   entity list of the included features is the
    decided scope. Hand it over as decided. Confirm it with the
    user as yes, or add, drop or rename. Never ask all-entities
    versus core-entities. That re-decides scope the user already
@@ -337,3 +298,19 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write `ats-automations-requirements.md` for the
+   included features listed under "Automations and requirements", in the
+   folder you work in, or hand it to the user as a file when there is none.
+   For each one: the kind, what has to happen, which entities it writes to,
+   how the work is done by hand until then, and what is to be decided (the
+   tool, the connection, how often). Set nothing up and ask nothing. When no
+   included feature is listed there, write no file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without the integrations and automations.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.
